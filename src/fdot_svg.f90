@@ -211,7 +211,8 @@ pure subroutine add_pair(b, x, y)
     call add_tenths(b, y)
 end subroutine add_pair
 
-!> Add text. An empty `fill` means the colour of the group around it.
+!> Add text. An empty `fill` means the colour and the outline of the group around it, which must not be
+!> those of the drawing, whose outline is the colour of edges; otherwise the text has no outline.
 pure subroutine svg_text(b, x, y, text, font_size, fill)
     type(buffer_t), intent(inout) :: b      !! the buffer
     real(wp), intent(in) :: x               !! the centre
@@ -233,7 +234,7 @@ pure subroutine svg_text(b, x, y, text, font_size, fill)
     if (len(fill) > 0) then
         call add(b, ' fill="')
         call add_xml(b, fill)
-        call add(b, '"')
+        call add(b, '" stroke="none"')
     end if
     call add(b, '>')
     call add_xml(b, text)

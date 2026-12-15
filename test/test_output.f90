@@ -120,13 +120,14 @@ subroutine test_svg(error)
     if (allocated(error)) return
     call contains_text(svg, 'stroke="#f0a868" stroke-width="2" rx="7.2"', error)
     if (allocated(error)) return
-    call contains_text(svg, '>json&lt;kinds</text>', error)
+    ! text has no outline of the colour of edges, which the group around the drawing has
+    call contains_text(svg, ' fill="white" stroke="none">json&lt;kinds</text>', error)
     if (allocated(error)) return
     call contains_text(svg, '<path stroke="#112233" stroke-dasharray="5,2" d="M', error)
     if (allocated(error)) return
     call contains_text(svg, '<polygon fill="#112233"', error)
     if (allocated(error)) return
-    call contains_text(svg, 'font-size="11" fill="#8a93a5">uses</text>', error)
+    call contains_text(svg, 'font-size="11" fill="#8a93a5" stroke="none">uses</text>', error)
     if (allocated(error)) return
     call check(error, svg(len(svg) - 6:len(svg) - 1), '</svg>')
 end subroutine test_svg
