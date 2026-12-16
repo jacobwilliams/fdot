@@ -1,0 +1,600 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="The graph layout of Graphviz dot, in modern Fortran">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>add &ndash; fdot</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fdot </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>add
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 1.3% of total for procedures.">14 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/fdot_svg.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/fdot_svg.f90.html'>fdot_svg.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/fdot_svg.html'>fdot_svg</a></li>
+            <li class="breadcrumb-item active" aria-current="page">add</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/add~2.html#src">add</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>public pure subroutine add(b, text)  
+</h2>
+    
+
+    <p>Append text.</p>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b~33"></span>
+              type(<a href='../type/buffer_t.html'>buffer_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>b</strong></td>
+            <td>
+                <p>the buffer</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-text~5"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>text</strong></td>
+            <td>
+                <p>the text</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~add~2~~CalledByGraph Pages: 1 -->
+<svg id="procadd2CalledByGraph" width="371pt" height="335pt"
+ viewBox="0.00 0.00 371.00 335.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~add~2~~CalledByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 330.84)">
+<title>proc~~add~2~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-330.84 367.06,-330.84 367.06,4 -4,4"/>
+<!-- proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_node1" class="node">
+<title>proc~add~2</title>
+<polygon fill="none" stroke="black" points="363.06,-160.3 309.06,-160.3 309.06,-136.03 363.06,-136.03 363.06,-160.3"/>
+<text xml:space="preserve" text-anchor="middle" x="336.06" y="-144.56" font-family="Helvetica,sans-Serif" font-size="10.50">add</text>
+</g>
+<!-- proc~add_int -->
+<g id="proc~~add~2~~CalledByGraph_node2" class="node">
+<title>proc~add_int</title>
+<g id="a_proc~~add~2~~CalledByGraph_node2"><a xlink:href="../proc/add_int.html" xlink:title="add_int">
+<polygon fill="#d9534f" stroke="#d9534f" points="272.55,-296.3 218.55,-296.3 218.55,-272.03 272.55,-272.03 272.55,-296.3"/>
+<text xml:space="preserve" text-anchor="middle" x="245.55" y="-280.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_int</text>
+</a>
+</g>
+</g>
+<!-- proc~add_int&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge1" class="edge">
+<title>proc~add_int&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M260.81,-271.61C265.01,-267.55 269.45,-262.87 273.06,-258.16 294.5,-230.2 313.45,-194 324.59,-170.92"/>
+<polygon fill="#000000" stroke="#000000" points="327.65,-172.64 328.76,-162.1 321.32,-169.65 327.65,-172.64"/>
+</g>
+<!-- proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_node3" class="node">
+<title>proc~add_tenths</title>
+<g id="a_proc~~add~2~~CalledByGraph_node3"><a xlink:href="../proc/add_tenths.html" xlink:title="add_tenths">
+<polygon fill="#d9534f" stroke="#d9534f" points="182.04,-178.3 112.02,-178.3 112.02,-154.03 182.04,-154.03 182.04,-178.3"/>
+<text xml:space="preserve" text-anchor="middle" x="147.03" y="-162.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_tenths</text>
+</a>
+</g>
+</g>
+<!-- proc~add_tenths&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge2" class="edge">
+<title>proc~add_tenths&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M182.33,-162.86C214.97,-159.72 263.96,-155 297.61,-151.76"/>
+<polygon fill="#000000" stroke="#000000" points="297.69,-155.27 307.31,-150.83 297.02,-148.31 297.69,-155.27"/>
+</g>
+<!-- proc~add_tenths&#45;&gt;proc~add_int -->
+<g id="proc~~add~2~~CalledByGraph_edge11" class="edge">
+<title>proc~add_tenths&#45;&gt;proc~add_int</title>
+<path fill="none" stroke="#000000" d="M158.36,-178.79C174.76,-198.84 206.95,-238.19 227.01,-262.72"/>
+<polygon fill="#000000" stroke="#000000" points="224.3,-264.93 233.34,-270.45 229.71,-260.49 224.3,-264.93"/>
+</g>
+<!-- proc~add_xml -->
+<g id="proc~~add~2~~CalledByGraph_node4" class="node">
+<title>proc~add_xml</title>
+<g id="a_proc~~add~2~~CalledByGraph_node4"><a xlink:href="../proc/add_xml.html" xlink:title="add_xml">
+<polygon fill="#d9534f" stroke="#d9534f" points="175.29,-98.3 118.77,-98.3 118.77,-74.03 175.29,-74.03 175.29,-98.3"/>
+<text xml:space="preserve" text-anchor="middle" x="147.03" y="-82.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_xml</text>
+</a>
+</g>
+</g>
+<!-- proc~add_xml&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge3" class="edge">
+<title>proc~add_xml&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M175.71,-90.44C201.45,-94.91 240.61,-103 273.06,-115.16 283.82,-119.19 295.07,-124.73 304.97,-130.12"/>
+<polygon fill="#000000" stroke="#000000" points="302.99,-133.02 313.42,-134.86 306.42,-126.91 302.99,-133.02"/>
+</g>
+<!-- proc~svg_arrow -->
+<g id="proc~~add~2~~CalledByGraph_node5" class="node">
+<title>proc~svg_arrow</title>
+<g id="a_proc~~add~2~~CalledByGraph_node5"><a xlink:href="../proc/svg_arrow.html" xlink:title="svg_arrow">
+<polygon fill="#d9534f" stroke="#d9534f" points="70.39,-222.3 5.62,-222.3 5.62,-198.03 70.39,-198.03 70.39,-222.3"/>
+<text xml:space="preserve" text-anchor="middle" x="38.01" y="-206.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_arrow</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_arrow&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge4" class="edge">
+<title>proc~svg_arrow&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M70.55,-213.33C116.72,-216.76 204.63,-218.6 273.06,-192.16 287.68,-186.51 302.08,-176.64 313.31,-167.67"/>
+<polygon fill="#000000" stroke="#000000" points="315.35,-170.53 320.78,-161.43 310.86,-165.16 315.35,-170.53"/>
+</g>
+<!-- proc~svg_arrow&#45;&gt;proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_edge13" class="edge">
+<title>proc~svg_arrow&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M69.68,-197.55C80.65,-193.04 93.2,-187.88 104.91,-183.07"/>
+<polygon fill="#000000" stroke="#000000" points="106.04,-186.39 113.96,-179.35 103.38,-179.91 106.04,-186.39"/>
+</g>
+<!-- proc~svg_arrow&#45;&gt;proc~add_xml -->
+<g id="proc~~add~2~~CalledByGraph_edge19" class="edge">
+<title>proc~svg_arrow&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M64.76,-197.61C68.75,-195.1 72.65,-192.27 76.02,-189.16 89.7,-176.54 116.64,-134.32 132.82,-108.01"/>
+<polygon fill="#000000" stroke="#000000" points="135.63,-110.13 137.85,-99.77 129.65,-106.49 135.63,-110.13"/>
+</g>
+<!-- proc~svg_begin -->
+<g id="proc~~add~2~~CalledByGraph_node6" class="node">
+<title>proc~svg_begin</title>
+<g id="a_proc~~add~2~~CalledByGraph_node6"><a xlink:href="../proc/svg_begin.html" xlink:title="svg_begin">
+<polygon fill="#d9534f" stroke="#d9534f" points="70.39,-296.3 5.62,-296.3 5.62,-272.03 70.39,-272.03 70.39,-296.3"/>
+<text xml:space="preserve" text-anchor="middle" x="38.01" y="-280.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_begin</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_begin&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge5" class="edge">
+<title>proc~svg_begin&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M65.98,-296.79C112.63,-316.58 209.47,-348.41 273.06,-305.16 317.49,-274.93 330.08,-207.45 333.65,-171.6"/>
+<polygon fill="#000000" stroke="#000000" points="337.12,-172.11 334.45,-161.86 330.14,-171.54 337.12,-172.11"/>
+</g>
+<!-- proc~svg_begin&#45;&gt;proc~add_int -->
+<g id="proc~~add~2~~CalledByGraph_edge12" class="edge">
+<title>proc~svg_begin&#45;&gt;proc~add_int</title>
+<path fill="none" stroke="#000000" d="M70.68,-284.16C107.31,-284.16 167.6,-284.16 206.68,-284.16"/>
+<polygon fill="#000000" stroke="#000000" points="206.57,-287.66 216.57,-284.16 206.57,-280.66 206.57,-287.66"/>
+</g>
+<!-- proc~svg_begin&#45;&gt;proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_edge14" class="edge">
+<title>proc~svg_begin&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M50.46,-271.53C68.81,-251.3 104.97,-211.43 127.17,-186.95"/>
+<polygon fill="#000000" stroke="#000000" points="129.52,-189.58 133.64,-179.82 124.33,-184.87 129.52,-189.58"/>
+</g>
+<!-- proc~svg_box -->
+<g id="proc~~add~2~~CalledByGraph_node7" class="node">
+<title>proc~svg_box</title>
+<g id="a_proc~~add~2~~CalledByGraph_node7"><a xlink:href="../proc/svg_box.html" xlink:title="svg_box">
+<polygon fill="#d9534f" stroke="#d9534f" points="65.01,-180.3 11.01,-180.3 11.01,-156.03 65.01,-156.03 65.01,-180.3"/>
+<text xml:space="preserve" text-anchor="middle" x="38.01" y="-164.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_box</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_box&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge6" class="edge">
+<title>proc~svg_box&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M65.39,-176.76C79.13,-180.79 96.3,-185.15 112.02,-187.16 183.36,-196.29 203.64,-189.97 273.06,-171.16 281.29,-168.93 289.96,-166.06 298.12,-163.11"/>
+<polygon fill="#000000" stroke="#000000" points="299.3,-166.4 307.44,-159.61 296.84,-159.85 299.3,-166.4"/>
+</g>
+<!-- proc~svg_box&#45;&gt;proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_edge15" class="edge">
+<title>proc~svg_box&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M65.46,-167.67C76.07,-167.47 88.59,-167.23 100.56,-167.01"/>
+<polygon fill="#000000" stroke="#000000" points="100.35,-170.51 110.28,-166.83 100.22,-163.52 100.35,-170.51"/>
+</g>
+<!-- proc~svg_box&#45;&gt;proc~add_xml -->
+<g id="proc~~add~2~~CalledByGraph_edge20" class="edge">
+<title>proc~svg_box&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M62.55,-155.75C67.12,-153.07 71.8,-150.15 76.02,-147.16 93.5,-134.77 111.7,-118.81 125.16,-106.32"/>
+<polygon fill="#000000" stroke="#000000" points="127.28,-109.13 132.16,-99.72 122.48,-104.03 127.28,-109.13"/>
+</g>
+<!-- proc~svg_curve -->
+<g id="proc~~add~2~~CalledByGraph_node8" class="node">
+<title>proc~svg_curve</title>
+<g id="a_proc~~add~2~~CalledByGraph_node8"><a xlink:href="../proc/svg_curve.html" xlink:title="svg_curve">
+<polygon fill="#d9534f" stroke="#d9534f" points="70.39,-138.3 5.62,-138.3 5.62,-114.03 70.39,-114.03 70.39,-138.3"/>
+<text xml:space="preserve" text-anchor="middle" x="38.01" y="-122.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_curve</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_curve&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge7" class="edge">
+<title>proc~svg_curve&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M70.69,-128.51C125.68,-132.6 238.51,-140.99 297.4,-145.36"/>
+<polygon fill="#000000" stroke="#000000" points="297.03,-148.84 307.26,-146.09 297.55,-141.86 297.03,-148.84"/>
+</g>
+<!-- proc~svg_curve&#45;&gt;proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_edge16" class="edge">
+<title>proc~svg_curve&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M70.83,-138.05C80.52,-141.68 91.36,-145.73 101.73,-149.6"/>
+<polygon fill="#000000" stroke="#000000" points="100.28,-152.8 110.87,-153.02 102.73,-146.24 100.28,-152.8"/>
+</g>
+<!-- proc~svg_curve&#45;&gt;proc~add_xml -->
+<g id="proc~~add~2~~CalledByGraph_edge21" class="edge">
+<title>proc~svg_curve&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M70.83,-114.27C82.43,-109.93 95.68,-104.98 107.78,-100.46"/>
+<polygon fill="#000000" stroke="#000000" points="108.94,-103.76 117.08,-96.98 106.49,-97.2 108.94,-103.76"/>
+</g>
+<!-- proc~svg_end -->
+<g id="proc~~add~2~~CalledByGraph_node9" class="node">
+<title>proc~svg_end</title>
+<g id="a_proc~~add~2~~CalledByGraph_node9"><a xlink:href="../proc/svg_end.html" xlink:title="svg_end">
+<polygon fill="#d9534f" stroke="#d9534f" points="273.06,-63.3 218.04,-63.3 218.04,-39.03 273.06,-39.03 273.06,-63.3"/>
+<text xml:space="preserve" text-anchor="middle" x="245.55" y="-47.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_end</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_end&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge8" class="edge">
+<title>proc~svg_end&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M259.69,-63.66C264.02,-67.88 268.81,-72.66 273.06,-77.16 288.45,-93.46 305.12,-112.65 317.3,-126.97"/>
+<polygon fill="#000000" stroke="#000000" points="314.48,-129.06 323.61,-134.43 319.83,-124.54 314.48,-129.06"/>
+</g>
+<!-- proc~svg_left_box -->
+<g id="proc~~add~2~~CalledByGraph_node10" class="node">
+<title>proc~svg_left_box</title>
+<g id="a_proc~~add~2~~CalledByGraph_node10"><a xlink:href="../proc/svg_left_box.html" xlink:title="svg_left_box">
+<polygon fill="#d9534f" stroke="#d9534f" points="76.02,-96.3 0,-96.3 0,-72.03 76.02,-72.03 76.02,-96.3"/>
+<text xml:space="preserve" text-anchor="middle" x="38.01" y="-80.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_left_box</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_left_box&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge9" class="edge">
+<title>proc~svg_left_box&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M69.59,-71.67C124.87,-49.97 238.88,-9.51 273.06,-30.16 306.88,-50.59 323.16,-96.26 330.26,-124.41"/>
+<polygon fill="#000000" stroke="#000000" points="326.85,-125.18 332.5,-134.14 333.67,-123.61 326.85,-125.18"/>
+</g>
+<!-- proc~svg_left_box&#45;&gt;proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_edge17" class="edge">
+<title>proc~svg_left_box&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M62.55,-96.57C67.12,-99.25 71.8,-102.17 76.02,-105.16 93.5,-117.55 111.7,-133.51 125.16,-146"/>
+<polygon fill="#000000" stroke="#000000" points="122.48,-148.29 132.16,-152.6 127.28,-143.19 122.48,-148.29"/>
+</g>
+<!-- proc~svg_left_box&#45;&gt;proc~add_xml -->
+<g id="proc~~add~2~~CalledByGraph_edge22" class="edge">
+<title>proc~svg_left_box&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M76.44,-84.86C86.4,-85.05 97.19,-85.25 107.23,-85.44"/>
+<polygon fill="#000000" stroke="#000000" points="106.99,-88.93 117.06,-85.62 107.12,-81.93 106.99,-88.93"/>
+</g>
+<!-- proc~svg_text -->
+<g id="proc~~add~2~~CalledByGraph_node11" class="node">
+<title>proc~svg_text</title>
+<g id="a_proc~~add~2~~CalledByGraph_node11"><a xlink:href="../proc/svg_text.html" xlink:title="svg_text">
+<polygon fill="#d9534f" stroke="#d9534f" points="65.14,-54.3 10.87,-54.3 10.87,-30.03 65.14,-30.03 65.14,-54.3"/>
+<text xml:space="preserve" text-anchor="middle" x="38.01" y="-38.56" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_text</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_text&#45;&gt;proc~add~2 -->
+<g id="proc~~add~2~~CalledByGraph_edge10" class="edge">
+<title>proc~svg_text&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M65.28,-30.01C111.28,-10.71 207.7,20.8 273.06,-20.16 309.65,-43.1 325.18,-94.44 331.35,-124.67"/>
+<polygon fill="#000000" stroke="#000000" points="327.88,-125.14 333.13,-134.34 334.77,-123.87 327.88,-125.14"/>
+</g>
+<!-- proc~svg_text&#45;&gt;proc~add_tenths -->
+<g id="proc~~add~2~~CalledByGraph_edge18" class="edge">
+<title>proc~svg_text&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M64.76,-54.71C68.75,-57.22 72.65,-60.05 76.02,-63.16 89.7,-75.78 116.64,-118 132.82,-144.31"/>
+<polygon fill="#000000" stroke="#000000" points="129.65,-145.83 137.85,-152.55 135.63,-142.19 129.65,-145.83"/>
+</g>
+<!-- proc~svg_text&#45;&gt;proc~add_xml -->
+<g id="proc~~add~2~~CalledByGraph_edge23" class="edge">
+<title>proc~svg_text&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M65.46,-53.04C78.29,-58.31 93.93,-64.74 108,-70.53"/>
+<polygon fill="#000000" stroke="#000000" points="106.41,-73.65 116.99,-74.22 109.07,-67.18 106.41,-73.65"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">pure subroutine </span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">buffer_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">b</span><span class="w">      </span><span class="c">!! the buffer</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span><span class="w">    </span><span class="c">!! the text</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bigger</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="nb">allocated</span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">s</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        allocate</span><span class="w"> </span><span class="p">(</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)))</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">s</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">s</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        allocate</span><span class="w"> </span><span class="p">(</span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)))</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bigger</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">bigger</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">bigger</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">s</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">end if</span>
+<span class="k">    </span><span class="n">b</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="w"></span>
+<span class="w">    </span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="k">end subroutine </span><span class="n">add</span><span class="w"></span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fdot
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

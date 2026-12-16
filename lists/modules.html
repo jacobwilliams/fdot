@@ -1,0 +1,552 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="The graph layout of Graphviz dot, in modern Fortran">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>All Modules &ndash; fdot
+</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fdot </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12" id='text'>
+			 <h1>Modules</h1>
+			 <table class="table">
+			 <thead><tr><th>Module</th><th>Source File</th><th>Description</th></tr></thead>
+			 <tbody>
+			   <tr class="active">
+                 <td><a href='../module/fdot.html'>fdot</a></td>
+                 <td><a href='../sourcefile/fdot.f90.html'>fdot.f90</a></td>
+                 <td><p>The graph layout of Graphviz <code>dot</code>, in modern Fortran: a port of the part that draws directed graphs
+of named boxes, for fdoc. Give it nodes and edges, and get an SVG drawing back as a string. There is
+no DOT language, no plugins, no files and no external process.</p><a href="../module/fdot.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='../module/fdot_concentrate.html'>fdot_concentrate</a></td>
+                 <td><a href='../sourcefile/fdot_concentrate.f90.html'>fdot_concentrate.f90</a></td>
+                 <td><p>Merging the virtual nodes of edges that run side by side, so that they are drawn as one. This is a
+port of <code>lib/dotgen/conc.c</code> of Graphviz, which is under the Eclipse Public License 2.0.</p></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='../module/fdot_draw.html'>fdot_draw</a></td>
+                 <td><a href='../sourcefile/fdot_draw.f90.html'>fdot_draw.f90</a></td>
+                 <td><p>Node sizes, arrowheads and the final placement of a drawing. This is a port of parts of
+<code>lib/common/shapes.c</code>, <code>arrows.c</code> and <code>postproc.c</code> of Graphviz, which are under the Eclipse Public
+License 2.0, for rounded boxes and <code>normal</code> arrows.</p></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='../module/fdot_order.html'>fdot_order</a></td>
+                 <td><a href='../sourcefile/fdot_order.f90.html'>fdot_order.f90</a></td>
+                 <td><p>Ordering the nodes of each rank to reduce crossings, with virtual nodes for edges that span several
+ranks. This is a port of <code>lib/dotgen/mincross.c</code> and <code>class2.c</code> of Graphviz, which are under the
+Eclipse Public License 2.0, without clusters and flat edges.</p><a href="../module/fdot_order.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='../module/fdot_path.html'>fdot_path</a></td>
+                 <td><a href='../sourcefile/fdot_path.f90.html'>fdot_path.f90</a></td>
+                 <td><p>Shortest paths inside a polygon, and fitting a spline to them. This is a port of
+<code>lib/pathplan/shortest.c</code>, <code>route.c</code>, <code>solvers.c</code>, <code>util.c</code> and part of <code>triang.c</code> of Graphviz, which
+are under the Eclipse Public License 2.0. What is static there is passed through the calls here.</p></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='../module/fdot_position.html'>fdot_position</a></td>
+                 <td><a href='../sourcefile/fdot_position.f90.html'>fdot_position.f90</a></td>
+                 <td><p>Setting coordinates: y a rank at a time, and x from a second network simplex on an auxiliary graph.
+This is a port of <code>lib/dotgen/position.c</code> of Graphviz, which is under the Eclipse Public License
+2.0, without clusters and flat edges.</p></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='../module/fdot_rank.html'>fdot_rank</a></td>
+                 <td><a href='../sourcefile/fdot_rank.f90.html'>fdot_rank.f90</a></td>
+                 <td><p>Assigning ranks: cycle breaking, connected components and network simplex, with the ranks of edge
+labels doubled. This is a port of <code>lib/dotgen/rank.c</code>, <code>acyclic.c</code> and <code>class1.c</code> of Graphviz, which
+are under the Eclipse Public License 2.0, without clusters and rank sets.</p></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='../module/fdot_route.html'>fdot_route</a></td>
+                 <td><a href='../sourcefile/fdot_route.f90.html'>fdot_route.f90</a></td>
+                 <td><p>Routing edges: boxes between the ranks, a shortest path through them, and a spline along it. This is
+a port of <code>lib/dotgen/dotsplines.c</code>, <code>lib/common/routespl.c</code> and parts of <code>splines.c</code> of Graphviz,
+which are under the Eclipse Public License 2.0, without clusters, ports and flat edges.</p></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='../module/fdot_simplex.html'>fdot_simplex</a></td>
+                 <td><a href='../sourcefile/fdot_simplex.f90.html'>fdot_simplex.f90</a></td>
+                 <td><p>Network simplex, which assigns integer ranks to the nodes of a directed acyclic graph so that each
+edge is at least <code>minlen</code> long, and the sum of <code>weight</code> times length over the edges is smallest.
+This is a port of <code>lib/common/ns.c</code> of Graphviz, which is under the Eclipse Public License 2.0.</p><a href="../module/fdot_simplex.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td><a href='../sourcefile/fdot_structure.f90.html'>fdot_structure.f90</a></td>
+                 <td><p>The state of a layout, kept in integer-indexed arrays and passed through the calls, and the basic
+operations on the working graph. This is a port of <code>lib/dotgen/fastgr.c</code>, <code>decomp.c</code> and parts of
+<code>class2.c</code> of Graphviz, which are under the Eclipse Public License 2.0. Graphviz keeps this state in
+global variables and in records attached to graph objects, which cannot be safe in threads.</p></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td><a href='../sourcefile/fdot_svg.f90.html'>fdot_svg.f90</a></td>
+                 <td><p>Writing text without internal <code>read</code> or <code>write</code> statements, which take a lock, and writing a drawing
+as SVG. The output is the compact form that fdoc used to get by rewriting the output of <code>dot</code>, for
+putting inline in a page: boxes are rectangles, what most elements share is on the group around them,
+and coordinates keep one decimal, which also hides small differences in floating-point results
+between platforms.</p></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='../module/fdot_text.html'>fdot_text</a></td>
+                 <td><a href='../sourcefile/fdot_text.f90.html'>fdot_text.f90</a></td>
+                 <td><p>The width of text, from the table of Helvetica widths that Graphviz keeps for builds without Pango,
+in <code>lib/common/textspan_lut.c</code>, which is under the Eclipse Public License 2.0.</p></td>
+               </tr>
+<!---->			 </tbody></table>
+             <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~graph~~ModuleGraph Pages: 1 -->
+<svg id="modulegraphModuleGraph" width="566pt" height="422pt"
+ viewBox="0.00 0.00 566.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~graph~~ModuleGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 417.75)">
+<title>module~~graph~~ModuleGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-417.75 562.33,-417.75 562.33,4 -4,4"/>
+<!-- module~fdot -->
+<g id="module~~graph~~ModuleGraph_node1" class="node">
+<title>module~fdot</title>
+<g id="a_module~~graph~~ModuleGraph_node1"><a xlink:href="../module/fdot.html" xlink:title="fdot">
+<polygon fill="#337ab7" stroke="#337ab7" points="558.33,-190.92 504.33,-190.92 504.33,-166.65 558.33,-166.65 558.33,-190.92"/>
+<text xml:space="preserve" text-anchor="middle" x="531.33" y="-175.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_draw -->
+<g id="module~~graph~~ModuleGraph_node3" class="node">
+<title>module~fdot_draw</title>
+<g id="a_module~~graph~~ModuleGraph_node3"><a xlink:href="../module/fdot_draw.html" xlink:title="fdot_draw">
+<polygon fill="#337ab7" stroke="#337ab7" points="460.45,-150.92 396.43,-150.92 396.43,-126.65 460.45,-126.65 460.45,-150.92"/>
+<text xml:space="preserve" text-anchor="middle" x="428.44" y="-135.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_draw</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_draw -->
+<g id="module~~graph~~ModuleGraph_edge2" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_draw</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M504.09,-168.38C494.09,-164.42 482.43,-159.79 471.33,-155.4"/>
+<polygon fill="#000000" stroke="#000000" points="472.94,-152.27 462.35,-151.83 470.36,-158.77 472.94,-152.27"/>
+</g>
+<!-- module~fdot_order -->
+<g id="module~~graph~~ModuleGraph_node4" class="node">
+<title>module~fdot_order</title>
+<g id="a_module~~graph~~ModuleGraph_node4"><a xlink:href="../module/fdot_order.html" xlink:title="fdot_order">
+<polygon fill="#337ab7" stroke="#337ab7" points="334.93,-352.92 267.91,-352.92 267.91,-328.65 334.93,-328.65 334.93,-352.92"/>
+<text xml:space="preserve" text-anchor="middle" x="301.42" y="-337.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_order</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_order -->
+<g id="module~~graph~~ModuleGraph_edge3" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_order</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M528.97,-191.29C524.08,-229.28 503.47,-343.02 429.44,-380.79"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M427.44,-380.79C411.62,-388.86 368.72,-372.27 337.58,-358.06"/>
+<polygon fill="#000000" stroke="#000000" points="339.44,-355.07 328.89,-354.01 336.48,-361.41 339.44,-355.07"/>
+</g>
+<!-- module~fdot_position -->
+<g id="module~~graph~~ModuleGraph_node6" class="node">
+<title>module~fdot_position</title>
+<g id="a_module~~graph~~ModuleGraph_node6"><a xlink:href="../module/fdot_position.html" xlink:title="fdot_position">
+<polygon fill="#337ab7" stroke="#337ab7" points="468.33,-272.92 388.56,-272.92 388.56,-248.65 468.33,-248.65 468.33,-272.92"/>
+<text xml:space="preserve" text-anchor="middle" x="428.44" y="-257.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_position</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_position -->
+<g id="module~~graph~~ModuleGraph_edge4" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_position</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M519.78,-191.06C508.09,-204.18 488.25,-225.07 468.33,-239.79 467.18,-240.63 466,-241.47 464.79,-242.29"/>
+<polygon fill="#000000" stroke="#000000" points="463.13,-239.2 456.47,-247.43 466.81,-245.15 463.13,-239.2"/>
+</g>
+<!-- module~fdot_rank -->
+<g id="module~~graph~~ModuleGraph_node7" class="node">
+<title>module~fdot_rank</title>
+<g id="a_module~~graph~~ModuleGraph_node7"><a xlink:href="../module/fdot_rank.html" xlink:title="fdot_rank">
+<polygon fill="#337ab7" stroke="#337ab7" points="459.33,-230.92 397.56,-230.92 397.56,-206.65 459.33,-206.65 459.33,-230.92"/>
+<text xml:space="preserve" text-anchor="middle" x="428.44" y="-215.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_rank</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_rank -->
+<g id="module~~graph~~ModuleGraph_edge5" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_rank</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M504.09,-189.19C493.73,-193.3 481.6,-198.11 470.16,-202.65"/>
+<polygon fill="#000000" stroke="#000000" points="468.9,-199.38 460.89,-206.32 471.48,-205.89 468.9,-199.38"/>
+</g>
+<!-- module~fdot_route -->
+<g id="module~~graph~~ModuleGraph_node8" class="node">
+<title>module~fdot_route</title>
+<g id="a_module~~graph~~ModuleGraph_node8"><a xlink:href="../module/fdot_route.html" xlink:title="fdot_route">
+<polygon fill="#337ab7" stroke="#337ab7" points="461.2,-108.92 395.68,-108.92 395.68,-84.65 461.2,-84.65 461.2,-108.92"/>
+<text xml:space="preserve" text-anchor="middle" x="428.44" y="-93.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_route</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_route -->
+<g id="module~~graph~~ModuleGraph_edge6" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_route</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M519.78,-166.52C508.09,-153.4 488.25,-132.5 468.33,-117.79 467.18,-116.94 466,-116.11 464.79,-115.29"/>
+<polygon fill="#000000" stroke="#000000" points="466.81,-112.42 456.47,-110.14 463.13,-118.38 466.81,-112.42"/>
+</g>
+<!-- module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_node10" class="node">
+<title>module~fdot_structure</title>
+<g id="a_module~~graph~~ModuleGraph_node10"><a xlink:href="../module/fdot_structure.html" xlink:title="fdot_structure">
+<polygon fill="#337ab7" stroke="#337ab7" points="214.29,-180.92 129.27,-180.92 129.27,-156.65 214.29,-156.65 214.29,-180.92"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-165.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_structure</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge7" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M504,-179.44C461.55,-180.36 375.37,-181.6 302.42,-178.79"/>
+</g>
+<!-- module~fdot_svg -->
+<g id="module~~graph~~ModuleGraph_node11" class="node">
+<title>module~fdot_svg</title>
+<g id="a_module~~graph~~ModuleGraph_node11"><a xlink:href="../module/fdot_svg.html" xlink:title="fdot_svg">
+<polygon fill="#337ab7" stroke="#337ab7" points="329.31,-70.92 273.54,-70.92 273.54,-46.65 329.31,-46.65 329.31,-70.92"/>
+<text xml:space="preserve" text-anchor="middle" x="301.42" y="-55.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_svg</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_svg -->
+<g id="module~~graph~~ModuleGraph_edge8" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_svg</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M427.44,-18.79C411.4,-11.59 369.28,-27.6 338.34,-41.46"/>
+<polygon fill="#000000" stroke="#000000" points="336.94,-38.25 329.3,-45.6 339.85,-44.62 336.94,-38.25"/>
+</g>
+<!-- module~fdot_text -->
+<g id="module~~graph~~ModuleGraph_node12" class="node">
+<title>module~fdot_text</title>
+<g id="a_module~~graph~~ModuleGraph_node12"><a xlink:href="../module/fdot_text.html" xlink:title="fdot_text">
+<polygon fill="#337ab7" stroke="#337ab7" points="200.41,-40.92 143.14,-40.92 143.14,-16.65 200.41,-16.65 200.41,-40.92"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-25.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_text</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_text -->
+<g id="module~~graph~~ModuleGraph_edge9" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_text</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M527.47,-166.5C519.15,-134.05 491.47,-46.6 429.44,-18.79"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M427.44,-18.79C356.69,12.94 263.47,-3.46 211.69,-16.96"/>
+<polygon fill="#000000" stroke="#000000" points="210.88,-13.55 202.15,-19.55 212.71,-20.31 210.88,-13.55"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_node13" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~graph~~ModuleGraph_node13"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="93.27,-140.92 0,-140.92 0,-116.65 93.27,-116.65 93.27,-140.92"/>
+<text xml:space="preserve" text-anchor="middle" x="46.63" y="-125.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_edge1" class="edge">
+<title>module~fdot&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M427.44,-380.79C326.62,-432.23 280.38,-415.9 172.78,-380.79"/>
+</g>
+<!-- module~fdot_concentrate -->
+<g id="module~~graph~~ModuleGraph_node2" class="node">
+<title>module~fdot_concentrate</title>
+<g id="a_module~~graph~~ModuleGraph_node2"><a xlink:href="../module/fdot_concentrate.html" xlink:title="fdot_concentrate">
+<polygon fill="#337ab7" stroke="#337ab7" points="352.56,-310.92 250.29,-310.92 250.29,-286.65 352.56,-286.65 352.56,-310.92"/>
+<text xml:space="preserve" text-anchor="middle" x="301.42" y="-295.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_concentrate</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_concentrate&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge10" class="edge">
+<title>module~fdot_concentrate&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M270.66,-286.16C263.58,-282.42 256.34,-277.93 250.29,-272.79 222.44,-249.12 198.75,-213.66 185.14,-190.88"/>
+<polygon fill="#000000" stroke="#000000" points="188.27,-189.29 180.21,-182.41 182.22,-192.81 188.27,-189.29"/>
+</g>
+<!-- module~fdot_draw&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge11" class="edge">
+<title>module~fdot_draw&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M404.63,-151.35C380.08,-163.61 339.54,-180.22 302.42,-178.79"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M300.42,-178.79C275.91,-177.84 248.81,-175.86 225.91,-173.9"/>
+<polygon fill="#000000" stroke="#000000" points="226.47,-170.43 216.21,-173.05 225.86,-177.41 226.47,-170.43"/>
+</g>
+<!-- module~fdot_order&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge13" class="edge">
+<title>module~fdot_order&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.42,-330.87C261.25,-327.98 255.21,-324.34 250.29,-319.79 211.57,-283.96 189.1,-224.4 179.09,-191.82"/>
+<polygon fill="#000000" stroke="#000000" points="182.55,-191.2 176.38,-182.58 175.83,-193.17 182.55,-191.2"/>
+</g>
+<!-- module~fdot_order&#45;&gt;iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_edge12" class="edge">
+<title>module~fdot_order&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.24,-353.37C241.68,-367.26 191.55,-386.91 172.78,-380.79"/>
+</g>
+<!-- module~fdot_path -->
+<g id="module~~graph~~ModuleGraph_node5" class="node">
+<title>module~fdot_path</title>
+<g id="a_module~~graph~~ModuleGraph_node5"><a xlink:href="../module/fdot_path.html" xlink:title="fdot_path">
+<polygon fill="#337ab7" stroke="#337ab7" points="332.31,-150.92 270.54,-150.92 270.54,-126.65 332.31,-126.65 332.31,-150.92"/>
+<text xml:space="preserve" text-anchor="middle" x="301.42" y="-135.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_path</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_path&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge14" class="edge">
+<title>module~fdot_path&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M270.17,-145.9C256.77,-149.05 240.6,-152.85 225.32,-156.44"/>
+<polygon fill="#000000" stroke="#000000" points="224.81,-152.96 215.88,-158.66 226.41,-159.78 224.81,-152.96"/>
+</g>
+<!-- module~fdot_position&#45;&gt;module~fdot_concentrate -->
+<g id="module~~graph~~ModuleGraph_edge15" class="edge">
+<title>module~fdot_position&#45;&gt;module~fdot_concentrate</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M388.23,-272.71C377.49,-275.97 365.67,-279.56 354.33,-283.01"/>
+<polygon fill="#000000" stroke="#000000" points="353.66,-279.56 345.11,-285.81 355.69,-286.25 353.66,-279.56"/>
+</g>
+<!-- module~fdot_simplex -->
+<g id="module~~graph~~ModuleGraph_node9" class="node">
+<title>module~fdot_simplex</title>
+<g id="a_module~~graph~~ModuleGraph_node9"><a xlink:href="../module/fdot_simplex.html" xlink:title="fdot_simplex">
+<polygon fill="#337ab7" stroke="#337ab7" points="340.56,-230.92 262.29,-230.92 262.29,-206.65 340.56,-206.65 340.56,-230.92"/>
+<text xml:space="preserve" text-anchor="middle" x="301.42" y="-215.19" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_simplex</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_position&#45;&gt;module~fdot_simplex -->
+<g id="module~~graph~~ModuleGraph_edge16" class="edge">
+<title>module~fdot_position&#45;&gt;module~fdot_simplex</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M389.93,-248.19C377.57,-244.03 363.65,-239.36 350.61,-234.97"/>
+<polygon fill="#000000" stroke="#000000" points="351.94,-231.73 341.34,-231.86 349.71,-238.36 351.94,-231.73"/>
+</g>
+<!-- module~fdot_position&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge17" class="edge">
+<title>module~fdot_position&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M388.29,-262.88C351.11,-263.36 294.49,-260.05 250.29,-239.79 225.66,-228.5 203.52,-206.41 189.27,-189.86"/>
+<polygon fill="#000000" stroke="#000000" points="192.25,-187.96 183.17,-182.5 186.86,-192.43 192.25,-187.96"/>
+</g>
+<!-- module~fdot_rank&#45;&gt;module~fdot_simplex -->
+<g id="module~~graph~~ModuleGraph_edge18" class="edge">
+<title>module~fdot_rank&#45;&gt;module~fdot_simplex</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M397.18,-218.79C383.71,-218.79 367.48,-218.79 352.29,-218.79"/>
+<polygon fill="#000000" stroke="#000000" points="352.45,-215.29 342.45,-218.79 352.45,-222.29 352.45,-215.29"/>
+</g>
+<!-- module~fdot_rank&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge19" class="edge">
+<title>module~fdot_rank&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M402.33,-206.3C377.59,-195.09 338.4,-180.17 302.42,-178.79"/>
+</g>
+<!-- module~fdot_route&#45;&gt;module~fdot_path -->
+<g id="module~~graph~~ModuleGraph_edge20" class="edge">
+<title>module~fdot_route&#45;&gt;module~fdot_path</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M395.25,-107.6C379.46,-112.91 360.27,-119.35 343.45,-125.01"/>
+<polygon fill="#000000" stroke="#000000" points="342.59,-121.6 334.23,-128.1 344.82,-128.24 342.59,-121.6"/>
+</g>
+<!-- module~fdot_route&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge21" class="edge">
+<title>module~fdot_route&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M395.39,-96.21C359.1,-96.54 298.73,-100.11 250.29,-117.79 230.43,-125.04 210.56,-138.26 195.91,-149.42"/>
+<polygon fill="#000000" stroke="#000000" points="193.96,-146.5 188.28,-155.44 198.3,-152 193.96,-146.5"/>
+</g>
+<!-- module~fdot_simplex&#45;&gt;iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_edge22" class="edge">
+<title>module~fdot_simplex&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M289.45,-231.27C279.14,-243.09 263.39,-261.41 250.29,-277.79 214.5,-322.53 227.25,-398.56 172.78,-380.79"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M170.78,-380.79C76.74,-350.1 54.41,-209.44 49.19,-152.66"/>
+<polygon fill="#000000" stroke="#000000" points="52.69,-152.5 48.4,-142.81 45.71,-153.06 52.69,-152.5"/>
+</g>
+<!-- module~fdot_structure&#45;&gt;iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_edge23" class="edge">
+<title>module~fdot_structure&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M132.15,-156.24C120.92,-152.59 108.5,-148.56 96.71,-144.73"/>
+<polygon fill="#000000" stroke="#000000" points="98.16,-141.52 87.56,-141.76 95.99,-148.18 98.16,-141.52"/>
+</g>
+<!-- module~fdot_svg&#45;&gt;module~fdot_structure -->
+<g id="module~~graph~~ModuleGraph_edge25" class="edge">
+<title>module~fdot_svg&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.11,-70.79C265.4,-74.74 257.23,-79.49 250.29,-84.79 246.93,-87.35 213.76,-123.66 191.91,-147.69"/>
+<polygon fill="#000000" stroke="#000000" points="189.33,-145.33 185.2,-155.08 194.51,-150.03 189.33,-145.33"/>
+</g>
+<!-- module~fdot_svg&#45;&gt;iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_edge24" class="edge">
+<title>module~fdot_svg&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.37,-66.28C233.18,-77.41 156.78,-98.56 104.08,-113.16"/>
+<polygon fill="#000000" stroke="#000000" points="103.37,-109.72 94.67,-115.76 105.24,-116.47 103.37,-109.72"/>
+</g>
+<!-- module~fdot_text&#45;&gt;iso_fortran_env -->
+<g id="module~~graph~~ModuleGraph_edge26" class="edge">
+<title>module~fdot_text&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M155.43,-41.25C134.51,-58.24 96.8,-88.86 71.99,-109.01"/>
+<polygon fill="#000000" stroke="#000000" points="69.91,-106.19 64.35,-115.21 74.32,-111.63 69.91,-106.19"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#ModuleGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="ModuleGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fdot
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,3580 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="The graph layout of Graphviz dot, in modern Fortran">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>fdot_structure &ndash; fdot</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fdot </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>fdot_structure
+      <small>Module</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 6.9% of total for modules and submodules.">395 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/fdot_structure.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/fdot_structure.f90.html'>fdot_structure.f90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">fdot_structure</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/fdot_structure.html#variable-wp~2">wp</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#variable-normal">NORMAL</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#variable-virtual">VIRTUAL</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#variable-ignored">IGNORED</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#variable-nodesep">NODESEP</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#variable-ranksep">RANKSEP</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#types-0"
+         aria-expanded="false" aria-controls="types-0">
+         <h4 class="card-header bg-primary text-white">Derived Types</h4>
+      </a>
+      <div id="types-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/fdot_structure.html#type-point_t">point_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-box_t">box_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-spline_t">spline_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-edge_path_t">edge_path_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-ilist_t">ilist_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-vnode_t">vnode_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-vedge_t">vedge_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-rank_t">rank_t</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#type-core_t">core_t</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#funcs-0"
+         aria-expanded="false" aria-controls="funcs-0">
+         <h4 class="card-header bg-primary text-white">Functions</h4>
+      </a>
+      <div id="funcs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-round">round</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-find_fast_edge">find_fast_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-main_edge">main_edge</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#subs-0"
+         aria-expanded="false" aria-controls="subs-0">
+         <h4 class="card-header bg-primary text-white">Subroutines</h4>
+      </a>
+      <div id="subs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-push">push</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-remove">remove</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-sort_ints">sort_ints</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-new_node">new_node</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-new_edge">new_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-fast_edge">fast_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-delete_fast_edge">delete_fast_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-new_virtual_edge">new_virtual_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-virtual_edge">virtual_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-virtual_node">virtual_node</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-merge_oneway">merge_oneway</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-merge_chain">merge_chain</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-other_edge">other_edge</a>
+            <a class="list-group-item" href="../module/fdot_structure.html#proc-decompose">decompose</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+      <p>The state of a layout, kept in integer-indexed arrays and passed through the calls, and the basic
+operations on the working graph. This is a port of <code>lib/dotgen/fastgr.c</code>, <code>decomp.c</code> and parts of
+<code>class2.c</code> of Graphviz, which are under the Eclipse Public License 2.0. Graphviz keeps this state in
+global variables and in records attached to graph objects, which cannot be safe in threads.</p>
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~fdot_structure~~UsesGraph Pages: 1 -->
+<svg id="modulefdot_structureUsesGraph" width="222pt" height="32pt"
+ viewBox="0.00 0.00 222.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~fdot_structure~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>module~~fdot_structure~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 218.29,-28.27 218.29,4 -4,4"/>
+<!-- module~fdot_structure -->
+<g id="module~~fdot_structure~~UsesGraph_node1" class="node">
+<title>module~fdot_structure</title>
+<polygon fill="none" stroke="black" points="214.29,-24.27 129.27,-24.27 129.27,0 214.29,0 214.29,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">fdot_structure</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~fdot_structure~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~fdot_structure~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="93.27,-24.27 0,-24.27 0,0 93.27,0 93.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="46.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_structure&#45;&gt;iso_fortran_env -->
+<g id="module~~fdot_structure~~UsesGraph_edge1" class="edge">
+<title>module~fdot_structure&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M129.09,-12.13C121.31,-12.13 113.06,-12.13 104.91,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="105.03,-8.64 95.03,-12.14 105.03,-15.64 105.03,-8.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~fdot_structure~~UsedByGraph Pages: 1 -->
+<svg id="modulefdot_structureUsedByGraph" width="437pt" height="322pt"
+ viewBox="0.00 0.00 437.00 322.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~fdot_structure~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 317.77)">
+<title>module~~fdot_structure~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-317.77 433.06,-317.77 433.06,4 -4,4"/>
+<!-- module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_node1" class="node">
+<title>module~fdot_structure</title>
+<polygon fill="none" stroke="black" points="85.02,-165.27 0,-165.27 0,-141 85.02,-141 85.02,-165.27"/>
+<text xml:space="preserve" text-anchor="middle" x="42.51" y="-149.53" font-family="Helvetica,sans-Serif" font-size="10.50">fdot_structure</text>
+</g>
+<!-- module~fdot -->
+<g id="module~~fdot_structure~~UsedByGraph_node2" class="node">
+<title>module~fdot</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node2"><a xlink:href="../module/fdot.html" xlink:title="fdot">
+<polygon fill="#337ab7" stroke="#337ab7" points="429.06,-108.27 375.06,-108.27 375.06,-84 429.06,-84 429.06,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="402.06" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge1" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M298.17,-295.13C224.99,-325.38 188.21,-318.04 121.02,-276.13 83.94,-253.01 61.56,-204.9 50.96,-176.18"/>
+<polygon fill="#000000" stroke="#000000" points="54.34,-175.25 47.74,-166.96 47.73,-177.55 54.34,-175.25"/>
+</g>
+<!-- module~fdot_draw -->
+<g id="module~~fdot_structure~~UsedByGraph_node4" class="node">
+<title>module~fdot_draw</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node4"><a xlink:href="../module/fdot_draw.html" xlink:title="fdot_draw">
+<polygon fill="#337ab7" stroke="#337ab7" points="204.16,-267.27 140.14,-267.27 140.14,-243 204.16,-243 204.16,-267.27"/>
+<text xml:space="preserve" text-anchor="middle" x="172.15" y="-251.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_draw</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_draw -->
+<g id="module~~fdot_structure~~UsedByGraph_edge11" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_draw</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M298.17,-295.13C281.97,-301.83 240.09,-286.03 209.24,-272.35"/>
+<polygon fill="#000000" stroke="#000000" points="210.78,-269.21 200.23,-268.27 207.89,-275.59 210.78,-269.21"/>
+</g>
+<!-- module~fdot_order -->
+<g id="module~~fdot_structure~~UsedByGraph_node5" class="node">
+<title>module~fdot_order</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node5"><a xlink:href="../module/fdot_order.html" xlink:title="fdot_order">
+<polygon fill="#337ab7" stroke="#337ab7" points="205.66,-225.27 138.64,-225.27 138.64,-201 205.66,-201 205.66,-225.27"/>
+<text xml:space="preserve" text-anchor="middle" x="172.15" y="-209.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_order</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_order -->
+<g id="module~~fdot_structure~~UsedByGraph_edge12" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_order</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M399.9,-108.7C395.54,-147.33 376.25,-263.7 300.17,-295.13"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M298.17,-295.13C258.5,-311.53 260.11,-256.21 223.29,-234.13 221,-232.76 218.61,-231.44 216.16,-230.17"/>
+<polygon fill="#000000" stroke="#000000" points="217.81,-227.08 207.28,-225.91 214.79,-233.39 217.81,-227.08"/>
+</g>
+<!-- module~fdot_position -->
+<g id="module~~fdot_structure~~UsedByGraph_node7" class="node">
+<title>module~fdot_position</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node7"><a xlink:href="../module/fdot_position.html" xlink:title="fdot_position">
+<polygon fill="#337ab7" stroke="#337ab7" points="339.06,-150.27 259.29,-150.27 259.29,-126 339.06,-126 339.06,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.17" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_position</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_position -->
+<g id="module~~fdot_structure~~UsedByGraph_edge14" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_position</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M374.82,-107.06C364.36,-111.41 352.08,-116.53 340.53,-121.33"/>
+<polygon fill="#000000" stroke="#000000" points="339.5,-117.97 331.61,-125.05 342.19,-124.44 339.5,-117.97"/>
+</g>
+<!-- module~fdot_rank -->
+<g id="module~~fdot_structure~~UsedByGraph_node8" class="node">
+<title>module~fdot_rank</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node8"><a xlink:href="../module/fdot_rank.html" xlink:title="fdot_rank">
+<polygon fill="#337ab7" stroke="#337ab7" points="330.06,-108.27 268.29,-108.27 268.29,-84 330.06,-84 330.06,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.17" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_rank</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_rank -->
+<g id="module~~fdot_structure~~UsedByGraph_edge15" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_rank</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M374.82,-96.14C364.68,-96.14 352.83,-96.14 341.6,-96.14"/>
+<polygon fill="#000000" stroke="#000000" points="341.73,-92.64 331.73,-96.14 341.73,-99.64 341.73,-92.64"/>
+</g>
+<!-- module~fdot_route -->
+<g id="module~~fdot_structure~~UsedByGraph_node9" class="node">
+<title>module~fdot_route</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node9"><a xlink:href="../module/fdot_route.html" xlink:title="fdot_route">
+<polygon fill="#337ab7" stroke="#337ab7" points="331.93,-66.27 266.41,-66.27 266.41,-42 331.93,-42 331.93,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.17" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_route</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_route -->
+<g id="module~~fdot_structure~~UsedByGraph_edge16" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_route</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M374.82,-85.21C364.36,-80.86 352.08,-75.74 340.53,-70.94"/>
+<polygon fill="#000000" stroke="#000000" points="342.19,-67.83 331.61,-67.22 339.5,-74.3 342.19,-67.83"/>
+</g>
+<!-- module~fdot_svg -->
+<g id="module~~fdot_structure~~UsedByGraph_node10" class="node">
+<title>module~fdot_svg</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node10"><a xlink:href="../module/fdot_svg.html" xlink:title="fdot_svg">
+<polygon fill="#337ab7" stroke="#337ab7" points="327.06,-24.27 271.29,-24.27 271.29,0 327.06,0 327.06,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="299.17" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_svg</text>
+</a>
+</g>
+</g>
+<!-- module~fdot&#45;&gt;module~fdot_svg -->
+<g id="module~~fdot_structure~~UsedByGraph_edge17" class="edge">
+<title>module~fdot&#45;&gt;module~fdot_svg</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M391.01,-83.92C379.45,-70.38 359.43,-48.44 339.06,-33.13 337.92,-32.28 336.74,-31.44 335.54,-30.61"/>
+<polygon fill="#000000" stroke="#000000" points="337.57,-27.76 327.23,-25.44 333.87,-33.7 337.57,-27.76"/>
+</g>
+<!-- module~fdot_concentrate -->
+<g id="module~~fdot_structure~~UsedByGraph_node3" class="node">
+<title>module~fdot_concentrate</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node3"><a xlink:href="../module/fdot_concentrate.html" xlink:title="fdot_concentrate">
+<polygon fill="#337ab7" stroke="#337ab7" points="223.29,-145.27 121.02,-145.27 121.02,-121 223.29,-121 223.29,-145.27"/>
+<text xml:space="preserve" text-anchor="middle" x="172.15" y="-129.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_concentrate</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_concentrate&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge2" class="edge">
+<title>module~fdot_concentrate&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M120.71,-141.04C112.75,-142.29 104.5,-143.58 96.49,-144.83"/>
+<polygon fill="#000000" stroke="#000000" points="96.2,-141.34 86.87,-146.34 97.29,-148.25 96.2,-141.34"/>
+</g>
+<!-- module~fdot_draw&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge3" class="edge">
+<title>module~fdot_draw&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M139.89,-244.38C133.39,-241.51 126.78,-238.09 121.02,-234.13 96.7,-217.43 74.01,-192.11 59.54,-174.23"/>
+<polygon fill="#000000" stroke="#000000" points="62.64,-172.51 53.7,-166.83 57.15,-176.85 62.64,-172.51"/>
+</g>
+<!-- module~fdot_order&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge4" class="edge">
+<title>module~fdot_order&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.4,-200.56C125.84,-191.84 100.9,-180.11 80.46,-170.5"/>
+<polygon fill="#000000" stroke="#000000" points="82.14,-167.43 71.6,-166.34 79.16,-173.76 82.14,-167.43"/>
+</g>
+<!-- module~fdot_path -->
+<g id="module~~fdot_structure~~UsedByGraph_node6" class="node">
+<title>module~fdot_path</title>
+<g id="a_module~~fdot_structure~~UsedByGraph_node6"><a xlink:href="../module/fdot_path.html" xlink:title="fdot_path">
+<polygon fill="#337ab7" stroke="#337ab7" points="203.04,-65.27 141.27,-65.27 141.27,-41 203.04,-41 203.04,-65.27"/>
+<text xml:space="preserve" text-anchor="middle" x="172.15" y="-49.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdot_path</text>
+</a>
+</g>
+</g>
+<!-- module~fdot_path&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge5" class="edge">
+<title>module~fdot_path&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.53,-65.68C135.97,-69.59 127.96,-74.18 121.02,-79.14 98.92,-94.92 76.82,-116.76 61.91,-132.62"/>
+<polygon fill="#000000" stroke="#000000" points="59.65,-129.91 55.44,-139.63 64.79,-134.66 59.65,-129.91"/>
+</g>
+<!-- module~fdot_position&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge6" class="edge">
+<title>module~fdot_position&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M259.17,-148.09C247.69,-150.58 235.06,-152.89 223.29,-154.13 180.86,-158.62 132.48,-158.03 96.6,-156.5"/>
+<polygon fill="#000000" stroke="#000000" points="97.08,-153.02 86.93,-156.05 96.75,-160.02 97.08,-153.02"/>
+</g>
+<!-- module~fdot_position&#45;&gt;module~fdot_concentrate -->
+<g id="module~~fdot_structure~~UsedByGraph_edge10" class="edge">
+<title>module~fdot_position&#45;&gt;module~fdot_concentrate</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M258.96,-136.57C251.37,-136.26 243.24,-135.94 235.12,-135.61"/>
+<polygon fill="#000000" stroke="#000000" points="235.36,-132.12 225.23,-135.22 235.08,-139.11 235.36,-132.12"/>
+</g>
+<!-- module~fdot_rank&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge7" class="edge">
+<title>module~fdot_rank&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.94,-90.31C242.19,-86.55 204.49,-83.88 173.15,-93.14"/>
+</g>
+<!-- module~fdot_route&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge8" class="edge">
+<title>module~fdot_route&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M266.14,-64.42C240.93,-72.45 204.88,-83.77 173.15,-93.14"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M171.15,-93.14C136.84,-103.27 100.11,-121.38 74.9,-135.06"/>
+<polygon fill="#000000" stroke="#000000" points="73.23,-131.99 66.17,-139.89 76.62,-138.12 73.23,-131.99"/>
+</g>
+<!-- module~fdot_route&#45;&gt;module~fdot_path -->
+<g id="module~~fdot_structure~~UsedByGraph_edge13" class="edge">
+<title>module~fdot_route&#45;&gt;module~fdot_path</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.98,-53.88C250.34,-53.75 231.37,-53.6 214.66,-53.47"/>
+<polygon fill="#000000" stroke="#000000" points="215.06,-49.97 205.03,-53.39 215.01,-56.97 215.06,-49.97"/>
+</g>
+<!-- module~fdot_svg&#45;&gt;module~fdot_structure -->
+<g id="module~~fdot_structure~~UsedByGraph_edge9" class="edge">
+<title>module~fdot_svg&#45;&gt;module~fdot_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M270.95,-8.37C234.04,-4.7 167.4,-3.27 121.02,-32.13 84.53,-54.84 62.05,-101.78 51.25,-130.06"/>
+<polygon fill="#000000" stroke="#000000" points="48.08,-128.55 47.96,-139.15 54.66,-130.93 48.08,-128.55"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wp~2"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>wp</strong></td>
+<td> =</td>
+                <td>real64</td>
+            <td>
+                <p>the kind of reals</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-normal"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>NORMAL</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                <p>a node or edge of the drawing</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-virtual"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>VIRTUAL</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                <p>a node or edge added for the layout</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ignored"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>IGNORED</strong></td>
+<td> =</td>
+                <td>6</td>
+            <td>
+                <p>an edge merged away by concentration</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nodesep"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>NODESEP</strong></td>
+<td> =</td>
+                <td>18</td>
+            <td>
+                <p>points between nodes of a rank</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ranksep"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>RANKSEP</strong></td>
+<td> =</td>
+                <td>36</td>
+            <td>
+                <p>points between ranks</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+        <section>
+          <h2>Derived Types</h2>
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-point_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/point_t.html'>point_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>A point.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~8"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>x</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-y~10"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>y</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>y</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-box_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/box_t.html'>box_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>A rectangle.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-llx"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>llx</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the left side</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lly"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lly</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the bottom side</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-urx"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>urx</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the right side</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ury"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ury</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the top side</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-spline_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/spline_t.html'>spline_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>A piecewise cubic Bezier curve, with its arrowheads, in the order from tail to head.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-list~3"></span>
+              type(<a href='../type/point_t.html'>point_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>list</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the control points</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sflag~2"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>sflag</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether there is an arrowhead at the start</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-eflag~2"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>eflag</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether there is an arrowhead at the end</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sp~18"></span>
+              type(<a href='../type/point_t.html'>point_t</a>),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>sp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+<p>where the arrowhead at the start ends</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ep~2"></span>
+              type(<a href='../type/point_t.html'>point_t</a>),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ep</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+<p>where the arrowhead at the end ends</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-edge_path_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/edge_path_t.html'>edge_path_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>The curves of an edge. Concentrated edges share parts, so an edge may have several or none.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~35"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>how many there are</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b~23"></span>
+              type(<a href='../type/spline_t.html'>spline_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>b</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the curves</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-ilist_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/ilist_t.html'>ilist_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>A list of integers that grows.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~36"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>how many there are</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~4"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the values</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-vnode_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/vnode_t.html'>vnode_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>A node of the working graph.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kind"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kind</strong></td>
+<td> =</td>
+                <td>NORMAL</td>
+            <td>
+<p><code>NORMAL</code> or <code>VIRTUAL</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rank~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rank</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the rank</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-order~4"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>order</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the position in the rank</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-save_order"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>save_order</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the order of the best result so far</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-weight_class"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>weight_class</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>for the weights of edges</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-label~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>label</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the edge whose label this node holds, or 0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lw"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>lw</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>the width left of the centre</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rw"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rw</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>the width right of the centre</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ht"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ht</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>the height</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mval"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mval</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the median, in crossing reduction</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-saved_rw"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>saved_rw</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p><code>rw</code>, without the space for self-loops</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~9"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>x</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-y~11"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>y</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>y</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-alive"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>alive</strong></td>
+<td> =</td>
+                <td>.true.</td>
+            <td>
+<p>false for a node merged away</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-in"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>in</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the edges in</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-out"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>out</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the edges out</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-other~4"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>other</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the self-loops</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-vedge_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/vedge_t.html'>vedge_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>An edge of the working graph.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tail~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tail</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>where it starts</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-head~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>head</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>where it ends</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-count~6"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>count</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>how many edges it stands for</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xpenalty"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xpenalty</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>the cost of a crossing</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-weight~4"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>weight</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>the weight</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-minlen~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>minlen</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+<p>the smallest number of ranks it spans</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-to_virt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>to_virt</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the virtual edge that stands for this one</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-to_orig"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>to_orig</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the edge this one stands for</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-etype"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>etype</strong></td>
+<td> =</td>
+                <td>VIRTUAL</td>
+            <td>
+<p><code>NORMAL</code>, <code>VIRTUAL</code> or <code>IGNORED</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-flags"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>flags</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>how this edge is routed</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-seq~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>seq</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the edge of the drawing this one was made from</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-conc_opp"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>conc_opp</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether an opposite edge is merged into this one</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-rank_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/rank_t.html'>rank_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>The nodes of a rank.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~37"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>how many there are now</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-an"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>an</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>how many there can be</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-base"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>base</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>where the current component starts in <code>v</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~45"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>v</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the nodes, ending with 0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ht1"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ht1</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the height below</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ht2~2"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ht2</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the height above</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-pht1"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>pht1</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the height below of the nodes themselves</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-pht2"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>pht2</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the height above of the nodes themselves</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-valid"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>valid</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether <code>cache_nc</code> is valid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-candidate~2"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>candidate</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether a transposition may help</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cache_nc"></span>
+              integer(kind=int64),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>cache_nc</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the crossings below this rank</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="type-core_t"></span>
+      <h3>
+        type, public&nbsp;::&nbsp;
+        <a href='../type/core_t.html'>core_t</a>
+        
+      </h3>
+    </div>
+    <div class="card-body">
+      <p>All the state of a layout.</p>
+
+        <h4>Components</h4>
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-concentrate~3"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>concentrate</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether to merge edges</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-flip~2"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>flip</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>true when ranks go across the page</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-has_labels"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>has_labels</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+<p>whether some edge has a label</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nn~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nn</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>number of nodes of the drawing, the first in <code>nd</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ne~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ne</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>number of edges of the drawing, the first in <code>ed</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nnodes"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nnodes</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>number of nodes in <code>nd</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nedges"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nedges</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>number of edges in <code>ed</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ranksep"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ranksep</strong></td>
+<td> =</td>
+                <td>RANKSEP</td>
+            <td>
+<p>points between ranks</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-minrank~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>minrank</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the first rank</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-maxrank~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>maxrank</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the last rank</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nd"></span>
+              type(<a href='../type/vnode_t.html'>vnode_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>nd</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the nodes</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ed"></span>
+              type(<a href='../type/vedge_t.html'>vedge_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>ed</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the edges</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rk"></span>
+              type(<a href='../type/rank_t.html'>rank_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>rk</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the ranks, from 0 to <code>maxrank + 1</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-comp"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>comp</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the nodes of each connected component</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-gout"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>gout</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the edges out of each node, as <code>agfstout</code> gives them</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nlist"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>nlist</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>all the nodes, in the order of the components</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-label_w"></span>
+              real(kind=wp),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>label_w</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the width of the label of each edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-label_h"></span>
+              real(kind=wp),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>label_h</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the height of the label of each edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-labelled"></span>
+              logical,
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>labelled</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>whether each edge has a label</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-label_pos"></span>
+              type(<a href='../type/point_t.html'>point_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>label_pos</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>where the labels of edges go</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-spl~4"></span>
+              type(<a href='../type/edge_path_t.html'>edge_path_t</a>),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>spl</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the path of each edge of the drawing</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-out_w"></span>
+              real(kind=wp),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>out_w</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>half the width of each node's outline, as drawn</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-out_h"></span>
+              real(kind=wp),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>out_h</strong>(:)</td>
+                <td></td>
+                <td></td>
+            <td>
+<p>half the height of each node's outline, as drawn</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bb~3"></span>
+              type(<a href='../type/box_t.html'>box_t</a>),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bb</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+<p>the extent of the drawing</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ht1~2"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ht1</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the height of the last rank below its centre</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ht2~3"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ht2</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+<p>the height of the first rank above its centre</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-arrow_size~2"></span>
+              real(kind=wp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>arrow_size</strong></td>
+<td> =</td>
+                <td>0.7_wp</td>
+            <td>
+<p>the size of arrowheads, as a part of the standard size</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+        <section>
+          <h2>Functions</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-round"></span> <h3>public elemental function <a href='../proc/round.html'>round</a>(x)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Round like the C macro <code>ROUND</code>, to an integer.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~10"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>the value</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-find_fast_edge"></span> <h3>public pure function <a href='../proc/find_fast_edge.html'>find_fast_edge</a>(c, u, v) result(e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The edge from <code>u</code> to <code>v</code>, or 0.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~75"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-u~8"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>u</strong></td>
+            <td>
+<p>where it starts</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~48"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+<p>where it ends</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-main_edge"></span> <h3>public pure function <a href='../proc/main_edge.html'>main_edge</a>(c, e) result(le)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>The edge of the drawing that <code>e</code> stands for.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~82"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~71"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+        <section>
+          <h2>Subroutines</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-push"></span> <h3>public pure subroutine <a href='../proc/push.html'>push</a>(list, value)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Append <code>value</code> to <code>list</code>.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-list~4"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>list</strong></td>
+            <td>
+<p>the list</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+<p>the value, a copy as it can be an element of <code>list</code></p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-remove"></span> <h3>public pure subroutine <a href='../proc/remove.html'>remove</a>(list, value)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Remove <code>value</code> from <code>list</code>, filling the hole with the last member.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-list~5"></span>
+              type(<a href='../type/ilist_t.html'>ilist_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>list</strong></td>
+            <td>
+<p>the list</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-value~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>value</strong></td>
+            <td>
+<p>the value</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-sort_ints"></span> <h3>public pure subroutine <a href='../proc/sort_ints.html'>sort_ints</a>(a, n)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Sort the first <code>n</code> integers of <code>a</code> in increasing order.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~5"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong>(:)</td>
+            <td>
+<p>the values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~38"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>how many there are</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-new_node"></span> <h3>public pure subroutine <a href='../proc/new_node.html'>new_node</a>(c, v)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Add a node, and return its number.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~71"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~46"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+<p>the node</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-new_edge"></span> <h3>public pure subroutine <a href='../proc/new_edge.html'>new_edge</a>(c, u, v, e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Add an edge that is in no list, and return its number. The ends are copies, as this can move the
+edges, and callers often pass ends of other edges.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~72"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-u~7"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>u</strong></td>
+            <td>
+<p>where it starts</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~47"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+<p>where it ends</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~62"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-fast_edge"></span> <h3>public pure subroutine <a href='../proc/fast_edge.html'>fast_edge</a>(c, e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Connect edge <code>e</code> to its nodes.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~73"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~63"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-delete_fast_edge"></span> <h3>public pure subroutine <a href='../proc/delete_fast_edge.html'>delete_fast_edge</a>(c, e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Disconnect edge <code>e</code> from its nodes.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~74"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~64"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-new_virtual_edge"></span> <h3>public pure subroutine <a href='../proc/new_virtual_edge.html'>new_virtual_edge</a>(c, u, v, orig, e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Create a virtual edge attached to <code>orig</code>, which may be 0, and return it.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~76"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-u~9"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>u</strong></td>
+            <td>
+<p>where it starts</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~49"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+<p>where it ends</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-orig~3"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>orig</strong></td>
+            <td>
+<p>the edge it stands for, or 0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~66"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the result</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-virtual_edge"></span> <h3>public pure subroutine <a href='../proc/virtual_edge.html'>virtual_edge</a>(c, u, v, orig, e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Create a virtual edge attached to <code>orig</code>, and connect it.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~77"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-u~10"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>u</strong></td>
+            <td>
+<p>where it starts</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~50"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+<p>where it ends</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-orig~4"></span>
+              integer,
+            </td>
+<td></td>
+              <td></td>            <td>
+              value
+            </td>
+            <td>::</td>
+            <td><strong>orig</strong></td>
+            <td>
+<p>the edge it stands for, or 0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~67"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the result</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-virtual_node"></span> <h3>public pure subroutine <a href='../proc/virtual_node.html'>virtual_node</a>(c, v)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Create a virtual node.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~78"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-v~51"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>v</strong></td>
+            <td>
+<p>the result</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-merge_oneway"></span> <h3>public pure subroutine <a href='../proc/merge_oneway.html'>merge_oneway</a>(c, e, rep)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Make <code>rep</code> stand for <code>e</code> as well.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~79"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~68"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rep~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rep</strong></td>
+            <td>
+<p>the edge that stands for it</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-merge_chain"></span> <h3>public pure subroutine <a href='../proc/merge_chain.html'>merge_chain</a>(c, e, f, update_count)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Make the chain of virtual edges from <code>f</code> stand for <code>e</code> as well.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~80"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~69"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f~15"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>f</strong></td>
+            <td>
+<p>the first edge of the chain</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-update_count"></span>
+              logical,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>update_count</strong></td>
+            <td>
+<p>whether to add to the counts of edges</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-other_edge"></span> <h3>public pure subroutine <a href='../proc/other_edge.html'>other_edge</a>(c, e)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Note that <code>e</code> is routed apart from the graph of ranks.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~81"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-e~70"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>e</strong></td>
+            <td>
+<p>the edge</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-decompose"></span> <h3>public pure subroutine <a href='../proc/decompose.html'>decompose</a>(c)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Find the connected components of the working graph, starting from the nodes of the drawing.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c~83"></span>
+              type(<a href='../type/core_t.html'>core_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong></td>
+            <td>
+<p>the state</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fdot
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

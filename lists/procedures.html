@@ -1,0 +1,1255 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="The graph layout of Graphviz dot, in modern Fortran">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>All Procedures &ndash; fdot
+</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fdot </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12" id='text'>
+			 <h1>Procedures</h1>
+			 <table class="table table-striped">
+			 <thead><tr><th>Procedure</th><th>Location</th><th>Procedure Type</th><th>Description</th></tr></thead>
+			 <tbody>
+			   <tr>
+                 <td><a href='../proc/add~2.html'>add</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Append text.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/add_int.html'>add_int</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Append an integer.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/add_point.html'>add_point</a></td>
+                 <td><a href='../module/fdot_path.html'>fdot_path</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Append a point.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/add_tenths.html'>add_tenths</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Append a number with at most one decimal.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/add_xml.html'>add_xml</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Append text for XML.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/arrow_polygon.html'>arrow_polygon</a></td>
+                 <td><a href='../module/fdot_draw.html'>fdot_draw</a></td>
+                 <td>Subroutine</td>
+                 <td><p>The corners of the arrowhead that ends at <code>p</code>, on the line from <code>towards</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/decompose.html'>decompose</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Find the connected components of the working graph, starting from the nodes of the drawing.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/delete_fast_edge.html'>delete_fast_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Disconnect edge <code>e</code> from its nodes.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dot_concentrate.html'>dot_concentrate</a></td>
+                 <td><a href='../module/fdot_concentrate.html'>fdot_concentrate</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Merge edges, looking down and then up the ranks.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dot_mincross.html'>dot_mincross</a></td>
+                 <td><a href='../module/fdot_order.html'>fdot_order</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Order the ranks. <code>stat</code> is not 0 if a flat edge turns up.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dot_position.html'>dot_position</a></td>
+                 <td><a href='../module/fdot_position.html'>fdot_position</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Position the nodes. All components start at rank 0, and neighbours in a rank are linked, so the
+auxiliary graph is connected, and the <code>connectGraph</code> of the original is not needed.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dot_rank.html'>dot_rank</a></td>
+                 <td><a href='../module/fdot_rank.html'>fdot_rank</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Rank the nodes of the drawing. <code>stat</code> is not 0 if network simplex fails.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dot_splines.html'>dot_splines</a></td>
+                 <td><a href='../module/fdot_route.html'>fdot_route</a></td>
+                 <td>Subroutine</td>
+                 <td><p>The main routing code.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fast_edge.html'>fast_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Connect edge <code>e</code> to its nodes.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/find_fast_edge.html'>find_fast_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Function</td>
+                 <td><p>The edge from <code>u</code> to <code>v</code>, or 0.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/main_edge.html'>main_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Function</td>
+                 <td><p>The edge of the drawing that <code>e</code> stands for.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/merge_chain.html'>merge_chain</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Make the chain of virtual edges from <code>f</code> stand for <code>e</code> as well.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/merge_oneway.html'>merge_oneway</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Make <code>rep</code> stand for <code>e</code> as well.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/new_edge.html'>new_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add an edge that is in no list, and return its number. The ends are copies, as this can move the
+edges, and callers often pass ends of other edges.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/new_node.html'>new_node</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add a node, and return its number.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/new_virtual_edge.html'>new_virtual_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Create a virtual edge attached to <code>orig</code>, which may be 0, and return it.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/node_size.html'>node_size</a></td>
+                 <td><a href='../module/fdot_draw.html'>fdot_draw</a></td>
+                 <td>Subroutine</td>
+                 <td><p>The size of a box around text of width <code>text_w</code> and height <code>text_h</code>, with margins given in points.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ns_allocate.html'>ns_allocate</a></td>
+                 <td><a href='../module/fdot_simplex.html'>fdot_simplex</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Make room for a graph. The caller then fills <code>tail</code>, <code>head</code>, <code>minlen</code>, <code>weight</code> and <code>rank</code>, and
+<code>out_start</code>, <code>in_start</code>, <code>out_list</code> and <code>in_list</code>, or calls <a href="../proc/ns_finish_lists.html">ns_finish_lists</a> for them.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ns_finish_lists.html'>ns_finish_lists</a></td>
+                 <td><a href='../module/fdot_simplex.html'>fdot_simplex</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build the lists of edges of each node from <code>tail</code> and <code>head</code>, in the order of the edges.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ns_solve.html'>ns_solve</a></td>
+                 <td><a href='../module/fdot_simplex.html'>fdot_simplex</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Solve. <code>stat</code> is 0, or 1 if the graph is not connected, or 2 if something is seriously wrong.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/other_edge.html'>other_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Note that <code>e</code> is routed apart from the graph of ranks.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/push.html'>push</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Append <code>value</code> to <code>list</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/remove.html'>remove</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Remove <code>value</code> from <code>list</code>, filling the hole with the last member.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/round.html'>round</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Function</td>
+                 <td><p>Round like the C macro <code>ROUND</code>, to an integer.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/route_spline.html'>route_spline</a></td>
+                 <td><a href='../module/fdot_path.html'>fdot_path</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Fit a spline to <code>route</code>, staying inside the barriers.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/shortest_path.html'>shortest_path</a></td>
+                 <td><a href='../module/fdot_path.html'>fdot_path</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Find a shortest path inside the polygon <code>poly</code>, from <code>eps(1)</code> to <code>eps(2)</code>. <code>stat</code> is not 0 if an end
+is not in the polygon.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/sort_ints.html'>sort_ints</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Sort the first <code>n</code> integers of <code>a</code> in increasing order.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_arrow.html'>svg_arrow</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add an arrowhead, with <code>y</code> going up in <code>points</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_begin.html'>svg_begin</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Start a drawing of the given size, which is padded by <code>pad</code> on every side.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_box.html'>svg_box</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add the rounded box of a node. <code>outline</code> may be empty.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_curve.html'>svg_curve</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add a curve, with <code>y</code> going up in <code>points</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_end.html'>svg_end</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>End a drawing.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_left_box.html'>svg_left_box</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add the left part of a box, rounded on the left only, to go over a whole box.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/svg_text.html'>svg_text</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Add text. An empty <code>fill</code> means the colour and the outline of the group around it, which must not be
+those of the drawing, whose outline is the colour of edges; otherwise the text has no outline.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/take.html'>take</a></td>
+                 <td><a href='../module/fdot_svg.html'>fdot_svg</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Move the text to <code>text</code>, and empty the buffer.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/text_height.html'>text_height</a></td>
+                 <td><a href='../module/fdot_text.html'>fdot_text</a></td>
+                 <td>Function</td>
+                 <td><p>The height of a line of text in points.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/text_width.html'>text_width</a></td>
+                 <td><a href='../module/fdot_text.html'>fdot_text</a></td>
+                 <td>Function</td>
+                 <td><p>The width of <code>text</code> in points. A byte that is not ASCII counts as a space, as it does in Graphviz.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/translate_drawing.html'>translate_drawing</a></td>
+                 <td><a href='../module/fdot_draw.html'>fdot_draw</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Turn the drawing for its direction, and move it so that the corner of its extent is at the origin.
+The layout has ranks one above another, and <code>ccwrotatepf</code> turns it, though by 180 degrees it only
+mirrors it top to bottom, and by 270 it mirrors it about the diagonal.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/virtual_edge.html'>virtual_edge</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Create a virtual edge attached to <code>orig</code>, and connect it.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/virtual_node.html'>virtual_node</a></td>
+                 <td><a href='../module/fdot_structure.html'>fdot_structure</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Create a virtual node.</p></td>
+               </tr>
+			 </tbody></table>
+             <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: call~~graph~~CallGraph Pages: 1 -->
+<svg id="callgraphCallGraph" width="748pt" height="903pt"
+ viewBox="0.00 0.00 748.00 903.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="call~~graph~~CallGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 898.98)">
+<title>call~~graph~~CallGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-898.98 743.62,-898.98 743.62,4 -4,4"/>
+<!-- proc~add_int -->
+<g id="call~~graph~~CallGraph_node1" class="node">
+<title>proc~add_int</title>
+<g id="a_call~~graph~~CallGraph_node1"><a xlink:href="../proc/add_int.html" xlink:title="add_int">
+<polygon fill="#d9534f" stroke="#d9534f" points="355.42,-302.57 301.42,-302.57 301.42,-278.3 355.42,-278.3 355.42,-302.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-286.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_int</text>
+</a>
+</g>
+</g>
+<!-- proc~add~2 -->
+<g id="call~~graph~~CallGraph_node5" class="node">
+<title>proc~add~2</title>
+<g id="a_call~~graph~~CallGraph_node5"><a xlink:href="../proc/add~2.html" xlink:title="add">
+<polygon fill="#d9534f" stroke="#d9534f" points="494.82,-166.57 440.82,-166.57 440.82,-142.3 494.82,-142.3 494.82,-166.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-150.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add</text>
+</a>
+</g>
+</g>
+<!-- proc~add_int&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge1" class="edge">
+<title>proc~add_int&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M355.7,-279.42C363.8,-275.36 372.45,-270.3 379.56,-264.43 410.69,-238.77 438.04,-200.32 453.49,-176.33"/>
+<polygon fill="#000000" stroke="#000000" points="456.37,-178.33 458.73,-168.01 450.44,-174.6 456.37,-178.33"/>
+</g>
+<!-- proc~add_point -->
+<g id="call~~graph~~CallGraph_node2" class="node">
+<title>proc~add_point</title>
+<g id="a_call~~graph~~CallGraph_node2"><a xlink:href="../proc/add_point.html" xlink:title="add_point">
+<polygon fill="#d9534f" stroke="#d9534f" points="739.62,-834.57 675.6,-834.57 675.6,-810.3 739.62,-810.3 739.62,-834.57"/>
+<text xml:space="preserve" text-anchor="middle" x="707.61" y="-818.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_point</text>
+</a>
+</g>
+</g>
+<!-- proc~add_tenths -->
+<g id="call~~graph~~CallGraph_node3" class="node">
+<title>proc~add_tenths</title>
+<g id="a_call~~graph~~CallGraph_node3"><a xlink:href="../proc/add_tenths.html" xlink:title="add_tenths">
+<polygon fill="#d9534f" stroke="#d9534f" points="227.04,-184.57 157.02,-184.57 157.02,-160.3 227.04,-160.3 227.04,-184.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-168.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_tenths</text>
+</a>
+</g>
+</g>
+<!-- proc~add_tenths&#45;&gt;proc~add_int -->
+<g id="call~~graph~~CallGraph_edge2" class="edge">
+<title>proc~add_tenths&#45;&gt;proc~add_int</title>
+<path fill="none" stroke="#000000" d="M207.41,-185.06C230.75,-205.56 277.06,-246.21 304.83,-270.6"/>
+<polygon fill="#000000" stroke="#000000" points="302.18,-272.93 312.01,-276.9 306.8,-267.67 302.18,-272.93"/>
+</g>
+<!-- proc~add_tenths&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge3" class="edge">
+<title>proc~add_tenths&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M227.43,-170.17C278.97,-166.78 375.86,-160.41 429.21,-156.91"/>
+<polygon fill="#000000" stroke="#000000" points="429.27,-160.41 439.02,-156.26 428.82,-153.42 429.27,-160.41"/>
+</g>
+<!-- proc~add_xml -->
+<g id="call~~graph~~CallGraph_node4" class="node">
+<title>proc~add_xml</title>
+<g id="a_call~~graph~~CallGraph_node4"><a xlink:href="../proc/add_xml.html" xlink:title="add_xml">
+<polygon fill="#d9534f" stroke="#d9534f" points="220.29,-104.57 163.77,-104.57 163.77,-80.3 220.29,-80.3 220.29,-104.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-88.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add_xml</text>
+</a>
+</g>
+</g>
+<!-- proc~add_xml&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge4" class="edge">
+<title>proc~add_xml&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M220.58,-94.91C257.3,-98.63 324.1,-106.81 379.56,-121.43 396.45,-125.89 414.59,-132.44 429.93,-138.54"/>
+<polygon fill="#000000" stroke="#000000" points="428.57,-141.77 439.15,-142.29 431.21,-135.28 428.57,-141.77"/>
+</g>
+<!-- proc~arrow_polygon -->
+<g id="call~~graph~~CallGraph_node6" class="node">
+<title>proc~arrow_polygon</title>
+<g id="a_call~~graph~~CallGraph_node6"><a xlink:href="../proc/arrow_polygon.html" xlink:title="arrow_polygon">
+<polygon fill="#d9534f" stroke="#d9534f" points="98.14,-521.57 8.62,-521.57 8.62,-497.3 98.14,-497.3 98.14,-521.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-505.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">arrow_polygon</text>
+</a>
+</g>
+</g>
+<!-- proc~decompose -->
+<g id="call~~graph~~CallGraph_node7" class="node">
+<title>proc~decompose</title>
+<g id="a_call~~graph~~CallGraph_node7"><a xlink:href="../proc/decompose.html" xlink:title="decompose">
+<polygon fill="#d9534f" stroke="#d9534f" points="365.31,-625.57 291.54,-625.57 291.54,-601.3 365.31,-601.3 365.31,-625.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-609.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">decompose</text>
+</a>
+</g>
+</g>
+<!-- proc~push -->
+<g id="call~~graph~~CallGraph_node27" class="node">
+<title>proc~push</title>
+<g id="a_call~~graph~~CallGraph_node27"><a xlink:href="../proc/push.html" xlink:title="push">
+<polygon fill="#d9534f" stroke="#d9534f" points="624.84,-666.57 570.84,-666.57 570.84,-642.3 624.84,-642.3 624.84,-666.57"/>
+<text xml:space="preserve" text-anchor="middle" x="597.84" y="-650.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">push</text>
+</a>
+</g>
+</g>
+<!-- proc~decompose&#45;&gt;proc~push -->
+<g id="call~~graph~~CallGraph_edge5" class="edge">
+<title>proc~decompose&#45;&gt;proc~push</title>
+<path fill="none" stroke="#000000" d="M365.52,-615.47C404.05,-618.05 466.76,-623.41 520.08,-633.43 533.07,-635.88 547.08,-639.43 559.53,-642.92"/>
+<polygon fill="#000000" stroke="#000000" points="558.41,-646.24 568.99,-645.65 560.35,-639.51 558.41,-646.24"/>
+</g>
+<!-- proc~delete_fast_edge -->
+<g id="call~~graph~~CallGraph_node8" class="node">
+<title>proc~delete_fast_edge</title>
+<g id="a_call~~graph~~CallGraph_node8"><a xlink:href="../proc/delete_fast_edge.html" xlink:title="delete_fast_edge">
+<polygon fill="#d9534f" stroke="#d9534f" points="379.56,-583.57 277.29,-583.57 277.29,-559.3 379.56,-559.3 379.56,-583.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-567.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">delete_fast_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~remove -->
+<g id="call~~graph~~CallGraph_node28" class="node">
+<title>proc~remove</title>
+<g id="a_call~~graph~~CallGraph_node28"><a xlink:href="../proc/remove.html" xlink:title="remove">
+<polygon fill="#d9534f" stroke="#d9534f" points="494.82,-583.57 440.82,-583.57 440.82,-559.3 494.82,-559.3 494.82,-583.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-567.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">remove</text>
+</a>
+</g>
+</g>
+<!-- proc~delete_fast_edge&#45;&gt;proc~remove -->
+<g id="call~~graph~~CallGraph_edge6" class="edge">
+<title>proc~delete_fast_edge&#45;&gt;proc~remove</title>
+<path fill="none" stroke="#000000" d="M379.81,-571.43C396.16,-571.43 414.01,-571.43 429.26,-571.43"/>
+<polygon fill="#000000" stroke="#000000" points="428.84,-574.93 438.84,-571.43 428.84,-567.93 428.84,-574.93"/>
+</g>
+<!-- proc~dot_concentrate -->
+<g id="call~~graph~~CallGraph_node9" class="node">
+<title>proc~dot_concentrate</title>
+<g id="a_call~~graph~~CallGraph_node9"><a xlink:href="../proc/dot_concentrate.html" xlink:title="dot_concentrate">
+<polygon fill="#d9534f" stroke="#d9534f" points="241.29,-656.57 142.77,-656.57 142.77,-632.3 241.29,-632.3 241.29,-656.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-640.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dot_concentrate</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_concentrate&#45;&gt;proc~delete_fast_edge -->
+<g id="call~~graph~~CallGraph_edge7" class="edge">
+<title>proc~dot_concentrate&#45;&gt;proc~delete_fast_edge</title>
+<path fill="none" stroke="#000000" d="M211.29,-632.01C228.04,-620.9 253.75,-604.54 277.29,-592.43 279.79,-591.15 282.38,-589.88 285.01,-588.64"/>
+<polygon fill="#000000" stroke="#000000" points="286.2,-591.95 293.88,-584.65 283.32,-585.57 286.2,-591.95"/>
+</g>
+<!-- proc~merge_oneway -->
+<g id="call~~graph~~CallGraph_node18" class="node">
+<title>proc~merge_oneway</title>
+<g id="a_call~~graph~~CallGraph_node18"><a xlink:href="../proc/merge_oneway.html" xlink:title="merge_oneway">
+<polygon fill="#d9534f" stroke="#d9534f" points="375.06,-709.57 281.79,-709.57 281.79,-685.3 375.06,-685.3 375.06,-709.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-693.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">merge_oneway</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_concentrate&#45;&gt;proc~merge_oneway -->
+<g id="call~~graph~~CallGraph_edge8" class="edge">
+<title>proc~dot_concentrate&#45;&gt;proc~merge_oneway</title>
+<path fill="none" stroke="#000000" d="M224.88,-656.99C242.96,-664.12 265.8,-673.13 285.34,-680.84"/>
+<polygon fill="#000000" stroke="#000000" points="283.81,-684 294.4,-684.41 286.38,-677.48 283.81,-684"/>
+</g>
+<!-- proc~virtual_edge -->
+<g id="call~~graph~~CallGraph_node44" class="node">
+<title>proc~virtual_edge</title>
+<g id="a_call~~graph~~CallGraph_node44"><a xlink:href="../proc/virtual_edge.html" xlink:title="virtual_edge">
+<polygon fill="#d9534f" stroke="#d9534f" points="367.18,-667.57 289.66,-667.57 289.66,-643.3 367.18,-643.3 367.18,-667.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-651.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">virtual_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_concentrate&#45;&gt;proc~virtual_edge -->
+<g id="call~~graph~~CallGraph_edge9" class="edge">
+<title>proc~dot_concentrate&#45;&gt;proc~virtual_edge</title>
+<path fill="none" stroke="#000000" d="M241.55,-648.41C253.52,-649.38 266.34,-650.43 278.33,-651.42"/>
+<polygon fill="#000000" stroke="#000000" points="277.76,-654.88 288.01,-652.21 278.33,-647.9 277.76,-654.88"/>
+</g>
+<!-- proc~dot_mincross -->
+<g id="call~~graph~~CallGraph_node10" class="node">
+<title>proc~dot_mincross</title>
+<g id="a_call~~graph~~CallGraph_node10"><a xlink:href="../proc/dot_mincross.html" xlink:title="dot_mincross">
+<polygon fill="#d9534f" stroke="#d9534f" points="232.66,-719.57 151.39,-719.57 151.39,-695.3 232.66,-695.3 232.66,-719.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-703.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dot_mincross</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~decompose -->
+<g id="call~~graph~~CallGraph_edge10" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~decompose</title>
+<path fill="none" stroke="#000000" d="M207.5,-694.85C231.33,-674.12 276.32,-635.03 277.29,-634.43 279.15,-633.28 281.09,-632.16 283.08,-631.08"/>
+<polygon fill="#000000" stroke="#000000" points="284.5,-634.28 291.9,-626.69 281.38,-628.01 284.5,-634.28"/>
+</g>
+<!-- proc~merge_chain -->
+<g id="call~~graph~~CallGraph_node17" class="node">
+<title>proc~merge_chain</title>
+<g id="a_call~~graph~~CallGraph_node17"><a xlink:href="../proc/merge_chain.html" xlink:title="merge_chain">
+<polygon fill="#d9534f" stroke="#d9534f" points="369.06,-831.57 287.79,-831.57 287.79,-807.3 369.06,-807.3 369.06,-831.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-815.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">merge_chain</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~merge_chain -->
+<g id="call~~graph~~CallGraph_edge11" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~merge_chain</title>
+<path fill="none" stroke="#000000" d="M229.52,-720C233.77,-722.39 237.82,-725.18 241.29,-728.43 266.81,-752.36 251.6,-774.68 277.29,-798.43 278.06,-799.15 278.86,-799.84 279.69,-800.51"/>
+<polygon fill="#000000" stroke="#000000" points="277.74,-803.42 288,-806.05 281.62,-797.59 277.74,-803.42"/>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~merge_oneway -->
+<g id="call~~graph~~CallGraph_edge12" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~merge_oneway</title>
+<path fill="none" stroke="#000000" d="M232.99,-704.46C244.72,-703.59 257.78,-702.62 270.36,-701.68"/>
+<polygon fill="#000000" stroke="#000000" points="270.5,-705.18 280.21,-700.95 269.98,-698.2 270.5,-705.18"/>
+</g>
+<!-- proc~other_edge -->
+<g id="call~~graph~~CallGraph_node26" class="node">
+<title>proc~other_edge</title>
+<g id="a_call~~graph~~CallGraph_node26"><a xlink:href="../proc/other_edge.html" xlink:title="other_edge">
+<polygon fill="#d9534f" stroke="#d9534f" points="503.95,-708.57 431.69,-708.57 431.69,-684.3 503.95,-684.3 503.95,-708.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-692.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">other_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~other_edge -->
+<g id="call~~graph~~CallGraph_edge13" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~other_edge</title>
+<path fill="none" stroke="#000000" d="M232.83,-713.96C270.69,-719.18 329.18,-724.69 379.56,-718.43 392.99,-716.77 407.32,-713.71 420.41,-710.39"/>
+<polygon fill="#000000" stroke="#000000" points="421.3,-713.78 430.07,-707.83 419.51,-707.01 421.3,-713.78"/>
+</g>
+<!-- proc~sort_ints -->
+<g id="call~~graph~~CallGraph_node32" class="node">
+<title>proc~sort_ints</title>
+<g id="a_call~~graph~~CallGraph_node32"><a xlink:href="../proc/sort_ints.html" xlink:title="sort_ints">
+<polygon fill="#d9534f" stroke="#d9534f" points="356.31,-789.57 300.54,-789.57 300.54,-765.3 356.31,-765.3 356.31,-789.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-773.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sort_ints</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~sort_ints -->
+<g id="call~~graph~~CallGraph_edge14" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~sort_ints</title>
+<path fill="none" stroke="#000000" d="M224.01,-720.05C229.83,-722.66 235.81,-725.51 241.29,-728.43 258.05,-737.36 260.85,-741.94 277.29,-751.43 282.03,-754.17 287.09,-756.95 292.09,-759.62"/>
+<polygon fill="#000000" stroke="#000000" points="290.37,-762.67 300.85,-764.21 293.62,-756.47 290.37,-762.67"/>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~virtual_edge -->
+<g id="call~~graph~~CallGraph_edge15" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~virtual_edge</title>
+<path fill="none" stroke="#000000" d="M225.56,-694.85C243.31,-687.98 265.5,-679.39 284.63,-671.99"/>
+<polygon fill="#000000" stroke="#000000" points="285.72,-675.32 293.78,-668.45 283.19,-668.8 285.72,-675.32"/>
+</g>
+<!-- proc~virtual_node -->
+<g id="call~~graph~~CallGraph_node45" class="node">
+<title>proc~virtual_node</title>
+<g id="a_call~~graph~~CallGraph_node45"><a xlink:href="../proc/virtual_node.html" xlink:title="virtual_node">
+<polygon fill="#d9534f" stroke="#d9534f" points="367.18,-873.57 289.66,-873.57 289.66,-849.3 367.18,-849.3 367.18,-873.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-857.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">virtual_node</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_mincross&#45;&gt;proc~virtual_node -->
+<g id="call~~graph~~CallGraph_edge16" class="edge">
+<title>proc~dot_mincross&#45;&gt;proc~virtual_node</title>
+<path fill="none" stroke="#000000" d="M231.01,-720.06C234.81,-722.41 238.35,-725.18 241.29,-728.43 276.38,-767.2 241.94,-801.91 277.29,-840.43 278.14,-841.36 279.03,-842.24 279.96,-843.08"/>
+<polygon fill="#000000" stroke="#000000" points="277.83,-845.86 288,-848.83 281.9,-840.17 277.83,-845.86"/>
+</g>
+<!-- proc~dot_position -->
+<g id="call~~graph~~CallGraph_node11" class="node">
+<title>proc~dot_position</title>
+<g id="a_call~~graph~~CallGraph_node11"><a xlink:href="../proc/dot_position.html" xlink:title="dot_position">
+<polygon fill="#d9534f" stroke="#d9534f" points="91.39,-479.57 15.37,-479.57 15.37,-455.3 91.39,-455.3 91.39,-479.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-463.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dot_position</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_position&#45;&gt;proc~dot_concentrate -->
+<g id="call~~graph~~CallGraph_edge17" class="edge">
+<title>proc~dot_position&#45;&gt;proc~dot_concentrate</title>
+<path fill="none" stroke="#000000" d="M91.82,-477.76C97.35,-480.54 102.58,-484.04 106.77,-488.43 140.52,-523.84 117.59,-550.5 142.77,-592.43 149.69,-603.96 159.48,-615.11 168.43,-624.1"/>
+<polygon fill="#000000" stroke="#000000" points="165.92,-626.55 175.55,-630.96 170.78,-621.51 165.92,-626.55"/>
+</g>
+<!-- proc~ns_allocate -->
+<g id="call~~graph~~CallGraph_node23" class="node">
+<title>proc~ns_allocate</title>
+<g id="a_call~~graph~~CallGraph_node23"><a xlink:href="../proc/ns_allocate.html" xlink:title="ns_allocate">
+<polygon fill="#d9534f" stroke="#d9534f" points="364.18,-401.57 292.66,-401.57 292.66,-377.3 364.18,-377.3 364.18,-401.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-385.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ns_allocate</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_position&#45;&gt;proc~ns_allocate -->
+<g id="call~~graph~~CallGraph_edge18" class="edge">
+<title>proc~dot_position&#45;&gt;proc~ns_allocate</title>
+<path fill="none" stroke="#000000" d="M63.23,-454.95C77.45,-436.08 107.43,-401.05 142.77,-387.43 187.37,-370.25 242.64,-373.76 281.04,-379.68"/>
+<polygon fill="#000000" stroke="#000000" points="280.45,-383.13 290.89,-381.33 281.6,-376.23 280.45,-383.13"/>
+</g>
+<!-- proc~ns_finish_lists -->
+<g id="call~~graph~~CallGraph_node24" class="node">
+<title>proc~ns_finish_lists</title>
+<g id="a_call~~graph~~CallGraph_node24"><a xlink:href="../proc/ns_finish_lists.html" xlink:title="ns_finish_lists">
+<polygon fill="#d9534f" stroke="#d9534f" points="233.41,-761.57 150.64,-761.57 150.64,-737.3 233.41,-737.3 233.41,-761.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-745.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ns_finish_lists</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_position&#45;&gt;proc~ns_finish_lists -->
+<g id="call~~graph~~CallGraph_edge19" class="edge">
+<title>proc~dot_position&#45;&gt;proc~ns_finish_lists</title>
+<path fill="none" stroke="#000000" d="M91.76,-476.72C97.5,-479.63 102.82,-483.44 106.77,-488.43 173.68,-573.03 77.1,-642.87 142.77,-728.43 143.01,-728.75 143.26,-729.05 143.51,-729.36"/>
+<polygon fill="#000000" stroke="#000000" points="141.12,-731.92 150.92,-735.95 145.77,-726.69 141.12,-731.92"/>
+</g>
+<!-- proc~ns_solve -->
+<g id="call~~graph~~CallGraph_node25" class="node">
+<title>proc~ns_solve</title>
+<g id="a_call~~graph~~CallGraph_node25"><a xlink:href="../proc/ns_solve.html" xlink:title="ns_solve">
+<polygon fill="#d9534f" stroke="#d9534f" points="356.68,-499.57 300.16,-499.57 300.16,-475.3 356.68,-475.3 356.68,-499.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-483.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ns_solve</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_position&#45;&gt;proc~ns_solve -->
+<g id="call~~graph~~CallGraph_edge20" class="edge">
+<title>proc~dot_position&#45;&gt;proc~ns_solve</title>
+<path fill="none" stroke="#000000" d="M91.78,-470.17C143.4,-473.95 236.06,-480.74 288.49,-484.58"/>
+<polygon fill="#000000" stroke="#000000" points="288.23,-488.07 298.46,-485.31 288.74,-481.09 288.23,-488.07"/>
+</g>
+<!-- proc~dot_position&#45;&gt;proc~push -->
+<g id="call~~graph~~CallGraph_edge21" class="edge">
+<title>proc~dot_position&#45;&gt;proc~push</title>
+<path fill="none" stroke="#000000" d="M91.82,-460.91C153.23,-451.61 278.61,-438.56 379.56,-466.43 449.7,-485.8 466.2,-501.54 520.08,-550.43 546.91,-574.78 570.43,-609.78 584.14,-632.31"/>
+<polygon fill="#000000" stroke="#000000" points="581,-633.88 589.12,-640.69 587.02,-630.3 581,-633.88"/>
+</g>
+<!-- proc~round -->
+<g id="call~~graph~~CallGraph_node29" class="node">
+<title>proc~round</title>
+<g id="a_call~~graph~~CallGraph_node29"><a xlink:href="../proc/round.html" xlink:title="round">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="219.03,-420.57 165.03,-420.57 165.03,-396.3 219.03,-396.3 219.03,-420.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-404.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">round</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_position&#45;&gt;proc~round -->
+<g id="call~~graph~~CallGraph_edge22" class="edge">
+<title>proc~dot_position&#45;&gt;proc~round</title>
+<path fill="none" stroke="#000000" d="M83.36,-454.92C104.1,-445.97 132.17,-433.85 154.45,-424.23"/>
+<polygon fill="#000000" stroke="#000000" points="155.68,-427.51 163.48,-420.33 152.91,-421.08 155.68,-427.51"/>
+</g>
+<!-- proc~dot_rank -->
+<g id="call~~graph~~CallGraph_node12" class="node">
+<title>proc~dot_rank</title>
+<g id="a_call~~graph~~CallGraph_node12"><a xlink:href="../proc/dot_rank.html" xlink:title="dot_rank">
+<polygon fill="#d9534f" stroke="#d9534f" points="221.04,-583.57 163.02,-583.57 163.02,-559.3 221.04,-559.3 221.04,-583.57"/>
+<text xml:space="preserve" text-anchor="middle" x="192.03" y="-567.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dot_rank</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~decompose -->
+<g id="call~~graph~~CallGraph_edge23" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~decompose</title>
+<path fill="none" stroke="#000000" d="M221.53,-580.34C238.62,-585.68 260.76,-592.6 280.38,-598.73"/>
+<polygon fill="#000000" stroke="#000000" points="279.24,-602.04 289.83,-601.69 281.33,-595.36 279.24,-602.04"/>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~delete_fast_edge -->
+<g id="call~~graph~~CallGraph_edge24" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~delete_fast_edge</title>
+<path fill="none" stroke="#000000" d="M221.53,-571.43C234.49,-571.43 250.36,-571.43 265.83,-571.43"/>
+<polygon fill="#000000" stroke="#000000" points="265.47,-574.93 275.47,-571.43 265.47,-567.93 265.47,-574.93"/>
+</g>
+<!-- proc~find_fast_edge -->
+<g id="call~~graph~~CallGraph_node15" class="node">
+<title>proc~find_fast_edge</title>
+<g id="a_call~~graph~~CallGraph_node15"><a xlink:href="../proc/find_fast_edge.html" xlink:title="find_fast_edge">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="372.81,-541.57 284.04,-541.57 284.04,-517.3 372.81,-517.3 372.81,-541.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-525.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">find_fast_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~find_fast_edge -->
+<g id="call~~graph~~CallGraph_edge25" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~find_fast_edge</title>
+<path fill="none" stroke="#000000" d="M221.53,-562.53C237.43,-557.56 257.71,-551.22 276.27,-545.42"/>
+<polygon fill="#000000" stroke="#000000" points="277.29,-548.77 285.79,-542.44 275.21,-542.09 277.29,-548.77"/>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~merge_oneway -->
+<g id="call~~graph~~CallGraph_edge26" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~merge_oneway</title>
+<path fill="none" stroke="#000000" d="M205.49,-583.78C215.58,-594.02 229.94,-609.17 241.29,-623.43 259.03,-645.71 255.25,-658.41 277.29,-676.43 278.4,-677.34 279.55,-678.21 280.74,-679.06"/>
+<polygon fill="#000000" stroke="#000000" points="278.74,-681.93 289.11,-684.09 282.35,-675.93 278.74,-681.93"/>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~ns_allocate -->
+<g id="call~~graph~~CallGraph_edge27" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~ns_allocate</title>
+<path fill="none" stroke="#000000" d="M202.27,-558.92C224.9,-528.27 283.34,-449.14 311.62,-410.84"/>
+<polygon fill="#000000" stroke="#000000" points="314.1,-413.37 317.22,-403.25 308.47,-409.21 314.1,-413.37"/>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~ns_solve -->
+<g id="call~~graph~~CallGraph_edge28" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~ns_solve</title>
+<path fill="none" stroke="#000000" d="M207.48,-558.88C223.69,-545.24 251.13,-523.39 277.29,-508.43 281.14,-506.23 285.27,-504.13 289.45,-502.16"/>
+<polygon fill="#000000" stroke="#000000" points="290.67,-505.45 298.4,-498.2 287.84,-499.05 290.67,-505.45"/>
+</g>
+<!-- proc~dot_rank&#45;&gt;proc~virtual_edge -->
+<g id="call~~graph~~CallGraph_edge29" class="edge">
+<title>proc~dot_rank&#45;&gt;proc~virtual_edge</title>
+<path fill="none" stroke="#000000" d="M207.48,-583.99C223.69,-597.63 251.13,-619.48 277.29,-634.43 279.45,-635.67 281.7,-636.88 284,-638.04"/>
+<polygon fill="#000000" stroke="#000000" points="282.33,-641.13 292.87,-642.24 285.33,-634.8 282.33,-641.13"/>
+</g>
+<!-- proc~dot_splines -->
+<g id="call~~graph~~CallGraph_node13" class="node">
+<title>proc~dot_splines</title>
+<g id="a_call~~graph~~CallGraph_node13"><a xlink:href="../proc/dot_splines.html" xlink:title="dot_splines">
+<polygon fill="#d9534f" stroke="#d9534f" points="503.2,-834.57 432.44,-834.57 432.44,-810.3 503.2,-810.3 503.2,-834.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-818.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dot_splines</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_splines&#45;&gt;proc~add_point -->
+<g id="call~~graph~~CallGraph_edge30" class="edge">
+<title>proc~dot_splines&#45;&gt;proc~add_point</title>
+<path fill="none" stroke="#000000" d="M480.69,-834.87C496.29,-850.22 525.32,-875.49 556.08,-885.43 591.4,-896.85 605.09,-899.11 639.6,-885.43 660.55,-877.13 678.76,-858.85 690.89,-844.1"/>
+<polygon fill="#000000" stroke="#000000" points="693.62,-846.29 697.02,-836.26 688.1,-841.98 693.62,-846.29"/>
+</g>
+<!-- proc~main_edge -->
+<g id="call~~graph~~CallGraph_node16" class="node">
+<title>proc~main_edge</title>
+<g id="a_call~~graph~~CallGraph_node16"><a xlink:href="../proc/main_edge.html" xlink:title="main_edge">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="633.23,-876.57 562.46,-876.57 562.46,-852.3 633.23,-852.3 633.23,-876.57"/>
+<text xml:space="preserve" text-anchor="middle" x="597.84" y="-860.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">main_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_splines&#45;&gt;proc~main_edge -->
+<g id="call~~graph~~CallGraph_edge31" class="edge">
+<title>proc~dot_splines&#45;&gt;proc~main_edge</title>
+<path fill="none" stroke="#000000" d="M503.46,-833.8C518.26,-838.66 535.74,-844.39 551.55,-849.57"/>
+<polygon fill="#000000" stroke="#000000" points="550.14,-852.8 560.73,-852.59 552.32,-846.14 550.14,-852.8"/>
+</g>
+<!-- proc~new_edge -->
+<g id="call~~graph~~CallGraph_node19" class="node">
+<title>proc~new_edge</title>
+<g id="a_call~~graph~~CallGraph_node19"><a xlink:href="../proc/new_edge.html" xlink:title="new_edge">
+<polygon fill="#d9534f" stroke="#d9534f" points="630.6,-750.57 565.08,-750.57 565.08,-726.3 630.6,-726.3 630.6,-750.57"/>
+<text xml:space="preserve" text-anchor="middle" x="597.84" y="-734.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">new_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_splines&#45;&gt;proc~new_edge -->
+<g id="call~~graph~~CallGraph_edge32" class="edge">
+<title>proc~dot_splines&#45;&gt;proc~new_edge</title>
+<path fill="none" stroke="#000000" d="M503.65,-810.8C509.39,-808.15 515.09,-805.04 520.08,-801.43 540.01,-787.04 536.79,-774.68 556.08,-759.43 557.05,-758.67 558.05,-757.92 559.07,-757.19"/>
+<polygon fill="#000000" stroke="#000000" points="560.9,-760.17 567.49,-751.87 557.16,-754.25 560.9,-760.17"/>
+</g>
+<!-- proc~dot_splines&#45;&gt;proc~push -->
+<g id="call~~graph~~CallGraph_edge33" class="edge">
+<title>proc~dot_splines&#45;&gt;proc~push</title>
+<path fill="none" stroke="#000000" d="M503.61,-812.51C509.62,-809.65 515.42,-806.02 520.08,-801.43 549.03,-772.94 536.98,-753.28 556.08,-717.43 563.74,-703.06 573.63,-687.71 581.76,-675.75"/>
+<polygon fill="#000000" stroke="#000000" points="584.41,-678.07 587.22,-667.85 578.65,-674.09 584.41,-678.07"/>
+</g>
+<!-- proc~route_spline -->
+<g id="call~~graph~~CallGraph_node30" class="node">
+<title>proc~route_spline</title>
+<g id="a_call~~graph~~CallGraph_node30"><a xlink:href="../proc/route_spline.html" xlink:title="route_spline">
+<polygon fill="#d9534f" stroke="#d9534f" points="635.85,-834.57 559.83,-834.57 559.83,-810.3 635.85,-810.3 635.85,-834.57"/>
+<text xml:space="preserve" text-anchor="middle" x="597.84" y="-818.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">route_spline</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_splines&#45;&gt;proc~route_spline -->
+<g id="call~~graph~~CallGraph_edge34" class="edge">
+<title>proc~dot_splines&#45;&gt;proc~route_spline</title>
+<path fill="none" stroke="#000000" d="M503.46,-822.43C517.27,-822.43 533.41,-822.43 548.34,-822.43"/>
+<polygon fill="#000000" stroke="#000000" points="547.96,-825.93 557.96,-822.43 547.96,-818.93 547.96,-825.93"/>
+</g>
+<!-- proc~shortest_path -->
+<g id="call~~graph~~CallGraph_node31" class="node">
+<title>proc~shortest_path</title>
+<g id="a_call~~graph~~CallGraph_node31"><a xlink:href="../proc/shortest_path.html" xlink:title="shortest_path">
+<polygon fill="#d9534f" stroke="#d9534f" points="639.6,-792.57 556.08,-792.57 556.08,-768.3 639.6,-768.3 639.6,-792.57"/>
+<text xml:space="preserve" text-anchor="middle" x="597.84" y="-776.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">shortest_path</text>
+</a>
+</g>
+</g>
+<!-- proc~dot_splines&#45;&gt;proc~shortest_path -->
+<g id="call~~graph~~CallGraph_edge35" class="edge">
+<title>proc~dot_splines&#45;&gt;proc~shortest_path</title>
+<path fill="none" stroke="#000000" d="M503.46,-811.07C517.17,-806.57 533.17,-801.32 548.01,-796.45"/>
+<polygon fill="#000000" stroke="#000000" points="548.72,-799.91 557.13,-793.46 546.53,-793.25 548.72,-799.91"/>
+</g>
+<!-- proc~fast_edge -->
+<g id="call~~graph~~CallGraph_node14" class="node">
+<title>proc~fast_edge</title>
+<g id="a_call~~graph~~CallGraph_node14"><a xlink:href="../proc/fast_edge.html" xlink:title="fast_edge">
+<polygon fill="#d9534f" stroke="#d9534f" points="499.45,-666.57 436.19,-666.57 436.19,-642.3 499.45,-642.3 499.45,-666.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-650.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fast_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~fast_edge&#45;&gt;proc~push -->
+<g id="call~~graph~~CallGraph_edge36" class="edge">
+<title>proc~fast_edge&#45;&gt;proc~push</title>
+<path fill="none" stroke="#000000" d="M499.81,-654.43C517.62,-654.43 540.13,-654.43 558.98,-654.43"/>
+<polygon fill="#000000" stroke="#000000" points="558.95,-657.93 568.95,-654.43 558.95,-650.93 558.95,-657.93"/>
+</g>
+<!-- proc~new_node -->
+<g id="call~~graph~~CallGraph_node20" class="node">
+<title>proc~new_node</title>
+<g id="a_call~~graph~~CallGraph_node20"><a xlink:href="../proc/new_node.html" xlink:title="new_node">
+<polygon fill="#d9534f" stroke="#d9534f" points="500.58,-792.57 435.06,-792.57 435.06,-768.3 500.58,-768.3 500.58,-792.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-776.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">new_node</text>
+</a>
+</g>
+</g>
+<!-- proc~new_virtual_edge -->
+<g id="call~~graph~~CallGraph_node21" class="node">
+<title>proc~new_virtual_edge</title>
+<g id="a_call~~graph~~CallGraph_node21"><a xlink:href="../proc/new_virtual_edge.html" xlink:title="new_virtual_edge">
+<polygon fill="#d9534f" stroke="#d9534f" points="520.08,-750.57 415.56,-750.57 415.56,-726.3 520.08,-726.3 520.08,-750.57"/>
+<text xml:space="preserve" text-anchor="middle" x="467.82" y="-734.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">new_virtual_edge</text>
+</a>
+</g>
+</g>
+<!-- proc~new_virtual_edge&#45;&gt;proc~new_edge -->
+<g id="call~~graph~~CallGraph_edge37" class="edge">
+<title>proc~new_virtual_edge&#45;&gt;proc~new_edge</title>
+<path fill="none" stroke="#000000" d="M520.52,-738.43C531.41,-738.43 542.8,-738.43 553.35,-738.43"/>
+<polygon fill="#000000" stroke="#000000" points="553.33,-741.93 563.33,-738.43 553.33,-734.93 553.33,-741.93"/>
+</g>
+<!-- proc~node_size -->
+<g id="call~~graph~~CallGraph_node22" class="node">
+<title>proc~node_size</title>
+<g id="a_call~~graph~~CallGraph_node22"><a xlink:href="../proc/node_size.html" xlink:title="node_size">
+<polygon fill="#d9534f" stroke="#d9534f" points="85.39,-563.57 21.37,-563.57 21.37,-539.3 85.39,-539.3 85.39,-563.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-547.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">node_size</text>
+</a>
+</g>
+</g>
+<!-- proc~other_edge&#45;&gt;proc~push -->
+<g id="call~~graph~~CallGraph_edge38" class="edge">
+<title>proc~other_edge&#45;&gt;proc~push</title>
+<path fill="none" stroke="#000000" d="M504.14,-684.85C521.55,-679.14 542.52,-672.25 560.11,-666.48"/>
+<polygon fill="#000000" stroke="#000000" points="560.72,-669.97 569.13,-663.52 558.54,-663.32 560.72,-669.97"/>
+</g>
+<!-- proc~route_spline&#45;&gt;proc~add_point -->
+<g id="call~~graph~~CallGraph_edge39" class="edge">
+<title>proc~route_spline&#45;&gt;proc~add_point</title>
+<path fill="none" stroke="#000000" d="M636.23,-822.43C645.21,-822.43 654.86,-822.43 664.05,-822.43"/>
+<polygon fill="#000000" stroke="#000000" points="663.85,-825.93 673.85,-822.43 663.85,-818.93 663.85,-825.93"/>
+</g>
+<!-- proc~shortest_path&#45;&gt;proc~add_point -->
+<g id="call~~graph~~CallGraph_edge40" class="edge">
+<title>proc~shortest_path&#45;&gt;proc~add_point</title>
+<path fill="none" stroke="#000000" d="M631.17,-793.04C641.79,-797.17 653.75,-801.83 664.96,-806.2"/>
+<polygon fill="#000000" stroke="#000000" points="663.41,-809.35 674,-809.72 665.95,-802.83 663.41,-809.35"/>
+</g>
+<!-- proc~svg_arrow -->
+<g id="call~~graph~~CallGraph_node33" class="node">
+<title>proc~svg_arrow</title>
+<g id="a_call~~graph~~CallGraph_node33"><a xlink:href="../proc/svg_arrow.html" xlink:title="svg_arrow">
+<polygon fill="#d9534f" stroke="#d9534f" points="85.77,-228.57 21,-228.57 21,-204.3 85.77,-204.3 85.77,-228.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-212.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_arrow</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_arrow&#45;&gt;proc~add_tenths -->
+<g id="call~~graph~~CallGraph_edge41" class="edge">
+<title>proc~svg_arrow&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M86.08,-206.23C103.82,-200.51 126.25,-193.29 145.81,-186.99"/>
+<polygon fill="#000000" stroke="#000000" points="146.75,-190.37 155.2,-183.97 144.6,-183.71 146.75,-190.37"/>
+</g>
+<!-- proc~svg_arrow&#45;&gt;proc~add_xml -->
+<g id="call~~graph~~CallGraph_edge42" class="edge">
+<title>proc~svg_arrow&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M86.21,-206.65C93.34,-203.67 100.61,-199.96 106.77,-195.43 106.9,-195.34 149.08,-143.75 173.71,-113.63"/>
+<polygon fill="#000000" stroke="#000000" points="176.14,-116.18 179.76,-106.22 170.72,-111.75 176.14,-116.18"/>
+</g>
+<!-- proc~svg_arrow&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge43" class="edge">
+<title>proc~svg_arrow&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M86.09,-219.57C145.16,-224.39 275.5,-230.21 379.56,-200.43 400.56,-194.43 422.29,-182.99 438.81,-173.02"/>
+<polygon fill="#000000" stroke="#000000" points="440.45,-176.12 447.09,-167.87 436.75,-170.18 440.45,-176.12"/>
+</g>
+<!-- proc~svg_begin -->
+<g id="call~~graph~~CallGraph_node34" class="node">
+<title>proc~svg_begin</title>
+<g id="a_call~~graph~~CallGraph_node34"><a xlink:href="../proc/svg_begin.html" xlink:title="svg_begin">
+<polygon fill="#d9534f" stroke="#d9534f" points="85.77,-302.57 21,-302.57 21,-278.3 85.77,-278.3 85.77,-302.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-286.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_begin</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_begin&#45;&gt;proc~add_int -->
+<g id="call~~graph~~CallGraph_edge44" class="edge">
+<title>proc~svg_begin&#45;&gt;proc~add_int</title>
+<path fill="none" stroke="#000000" d="M86.24,-290.43C136.85,-290.43 235.43,-290.43 289.57,-290.43"/>
+<polygon fill="#000000" stroke="#000000" points="289.54,-293.93 299.54,-290.43 289.54,-286.93 289.54,-293.93"/>
+</g>
+<!-- proc~svg_begin&#45;&gt;proc~add_tenths -->
+<g id="call~~graph~~CallGraph_edge45" class="edge">
+<title>proc~svg_begin&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M69.01,-277.81C92.74,-257.31 139.82,-216.65 168.06,-192.27"/>
+<polygon fill="#000000" stroke="#000000" points="170.09,-195.15 175.37,-185.96 165.51,-189.85 170.09,-195.15"/>
+</g>
+<!-- proc~svg_begin&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge46" class="edge">
+<title>proc~svg_begin&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M84.78,-302.97C145.58,-325.91 284.48,-367.37 379.56,-311.43 429.06,-282.31 452.5,-213.83 461.76,-177.7"/>
+<polygon fill="#000000" stroke="#000000" points="465.09,-178.8 464.02,-168.26 458.29,-177.17 465.09,-178.8"/>
+</g>
+<!-- proc~svg_box -->
+<g id="call~~graph~~CallGraph_node35" class="node">
+<title>proc~svg_box</title>
+<g id="a_call~~graph~~CallGraph_node35"><a xlink:href="../proc/svg_box.html" xlink:title="svg_box">
+<polygon fill="#d9534f" stroke="#d9534f" points="80.38,-186.57 26.38,-186.57 26.38,-162.3 80.38,-162.3 80.38,-186.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-170.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_box</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_box&#45;&gt;proc~add_tenths -->
+<g id="call~~graph~~CallGraph_edge47" class="edge">
+<title>proc~svg_box&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M80.73,-174.05C98.99,-173.78 123.77,-173.42 145.22,-173.1"/>
+<polygon fill="#000000" stroke="#000000" points="145.28,-176.6 155.22,-172.96 145.17,-169.6 145.28,-176.6"/>
+</g>
+<!-- proc~svg_box&#45;&gt;proc~add_xml -->
+<g id="call~~graph~~CallGraph_edge48" class="edge">
+<title>proc~svg_box&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M80.81,-165.3C89.3,-161.98 98.62,-157.93 106.77,-153.43 128.45,-141.48 151.07,-124.83 167.41,-111.95"/>
+<polygon fill="#000000" stroke="#000000" points="169.46,-114.8 175.07,-105.81 165.08,-109.34 169.46,-114.8"/>
+</g>
+<!-- proc~svg_box&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge49" class="edge">
+<title>proc~svg_box&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M80.83,-181.65C98.27,-186.03 121.7,-191.19 142.77,-193.43 247.66,-204.58 275.91,-196.99 379.56,-177.43 396.28,-174.28 414.53,-169.66 429.99,-165.39"/>
+<polygon fill="#000000" stroke="#000000" points="430.57,-168.86 439.24,-162.78 428.66,-162.13 430.57,-168.86"/>
+</g>
+<!-- proc~svg_curve -->
+<g id="call~~graph~~CallGraph_node36" class="node">
+<title>proc~svg_curve</title>
+<g id="a_call~~graph~~CallGraph_node36"><a xlink:href="../proc/svg_curve.html" xlink:title="svg_curve">
+<polygon fill="#d9534f" stroke="#d9534f" points="85.77,-144.57 21,-144.57 21,-120.3 85.77,-120.3 85.77,-144.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-128.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_curve</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_curve&#45;&gt;proc~add_tenths -->
+<g id="call~~graph~~CallGraph_edge50" class="edge">
+<title>proc~svg_curve&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M86.08,-141.71C103.82,-146.91 126.25,-153.47 145.81,-159.2"/>
+<polygon fill="#000000" stroke="#000000" points="144.6,-162.49 155.18,-161.94 146.57,-155.77 144.6,-162.49"/>
+</g>
+<!-- proc~svg_curve&#45;&gt;proc~add_xml -->
+<g id="call~~graph~~CallGraph_edge51" class="edge">
+<title>proc~svg_curve&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M86.08,-123.16C105.99,-117.33 131.8,-109.77 152.84,-103.61"/>
+<polygon fill="#000000" stroke="#000000" points="153.6,-107.04 162.21,-100.87 151.63,-100.32 153.6,-107.04"/>
+</g>
+<!-- proc~svg_curve&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge52" class="edge">
+<title>proc~svg_curve&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M86.06,-134.12C161.03,-138.12 349.05,-148.15 429.43,-152.44"/>
+<polygon fill="#000000" stroke="#000000" points="428.8,-155.91 438.97,-152.95 429.17,-148.92 428.8,-155.91"/>
+</g>
+<!-- proc~svg_end -->
+<g id="call~~graph~~CallGraph_node37" class="node">
+<title>proc~svg_end</title>
+<g id="a_call~~graph~~CallGraph_node37"><a xlink:href="../proc/svg_end.html" xlink:title="svg_end">
+<polygon fill="#d9534f" stroke="#d9534f" points="355.93,-69.57 300.91,-69.57 300.91,-45.3 355.93,-45.3 355.93,-69.57"/>
+<text xml:space="preserve" text-anchor="middle" x="328.42" y="-53.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_end</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_end&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge53" class="edge">
+<title>proc~svg_end&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M356.02,-69.95C363.8,-73.94 372.18,-78.59 379.56,-83.43 403.2,-98.95 428.01,-119.62 445.1,-134.65"/>
+<polygon fill="#000000" stroke="#000000" points="442.37,-136.9 452.16,-140.94 447.02,-131.68 442.37,-136.9"/>
+</g>
+<!-- proc~svg_left_box -->
+<g id="call~~graph~~CallGraph_node38" class="node">
+<title>proc~svg_left_box</title>
+<g id="a_call~~graph~~CallGraph_node38"><a xlink:href="../proc/svg_left_box.html" xlink:title="svg_left_box">
+<polygon fill="#d9534f" stroke="#d9534f" points="91.39,-102.57 15.37,-102.57 15.37,-78.3 91.39,-78.3 91.39,-102.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-86.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_left_box</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_left_box&#45;&gt;proc~add_tenths -->
+<g id="call~~graph~~CallGraph_edge54" class="edge">
+<title>proc~svg_left_box&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M89.32,-103.04C95.26,-105.58 101.28,-108.41 106.77,-111.43 128.45,-123.39 151.07,-140.03 167.41,-152.92"/>
+<polygon fill="#000000" stroke="#000000" points="165.08,-155.53 175.07,-159.06 169.46,-150.07 165.08,-155.53"/>
+</g>
+<!-- proc~svg_left_box&#45;&gt;proc~add_xml -->
+<g id="call~~graph~~CallGraph_edge55" class="edge">
+<title>proc~svg_left_box&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M91.72,-90.98C110.44,-91.25 133.09,-91.59 152.03,-91.86"/>
+<polygon fill="#000000" stroke="#000000" points="151.71,-95.36 161.76,-92.01 151.81,-88.36 151.71,-95.36"/>
+</g>
+<!-- proc~svg_left_box&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge56" class="edge">
+<title>proc~svg_left_box&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M91.63,-78.68C165.89,-56.14 329.55,-11.22 379.56,-36.43 418.95,-56.3 444.97,-103.27 457.69,-131.59"/>
+<polygon fill="#000000" stroke="#000000" points="454.45,-132.91 461.6,-140.73 460.89,-130.16 454.45,-132.91"/>
+</g>
+<!-- proc~svg_text -->
+<g id="call~~graph~~CallGraph_node39" class="node">
+<title>proc~svg_text</title>
+<g id="a_call~~graph~~CallGraph_node39"><a xlink:href="../proc/svg_text.html" xlink:title="svg_text">
+<polygon fill="#d9534f" stroke="#d9534f" points="80.52,-60.57 26.25,-60.57 26.25,-36.3 80.52,-36.3 80.52,-60.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-44.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">svg_text</text>
+</a>
+</g>
+</g>
+<!-- proc~svg_text&#45;&gt;proc~add_tenths -->
+<g id="call~~graph~~CallGraph_edge57" class="edge">
+<title>proc~svg_text&#45;&gt;proc~add_tenths</title>
+<path fill="none" stroke="#000000" d="M80.77,-56.06C89.54,-59.34 99.03,-63.75 106.77,-69.43 106.9,-69.53 149.08,-121.12 173.71,-151.24"/>
+<polygon fill="#000000" stroke="#000000" points="170.72,-153.12 179.76,-158.65 176.14,-148.69 170.72,-153.12"/>
+</g>
+<!-- proc~svg_text&#45;&gt;proc~add_xml -->
+<g id="call~~graph~~CallGraph_edge58" class="edge">
+<title>proc~svg_text&#45;&gt;proc~add_xml</title>
+<path fill="none" stroke="#000000" d="M80.73,-56.92C101.13,-63.48 129.67,-72.67 152.61,-80.06"/>
+<polygon fill="#000000" stroke="#000000" points="151.33,-83.33 161.92,-83.06 153.47,-76.66 151.33,-83.33"/>
+</g>
+<!-- proc~svg_text&#45;&gt;proc~add~2 -->
+<g id="call~~graph~~CallGraph_edge59" class="edge">
+<title>proc~svg_text&#45;&gt;proc~add~2</title>
+<path fill="none" stroke="#000000" d="M80.77,-37.67C138.77,-15.82 280.08,27.37 379.56,-25.43 421.7,-47.8 447.21,-100.63 458.99,-131.29"/>
+<polygon fill="#000000" stroke="#000000" points="455.6,-132.23 462.32,-140.43 462.18,-129.83 455.6,-132.23"/>
+</g>
+<!-- proc~take -->
+<g id="call~~graph~~CallGraph_node40" class="node">
+<title>proc~take</title>
+<g id="a_call~~graph~~CallGraph_node40"><a xlink:href="../proc/take.html" xlink:title="take">
+<polygon fill="#d9534f" stroke="#d9534f" points="80.38,-605.57 26.38,-605.57 26.38,-581.3 80.38,-581.3 80.38,-605.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-589.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">take</text>
+</a>
+</g>
+</g>
+<!-- proc~text_height -->
+<g id="call~~graph~~CallGraph_node41" class="node">
+<title>proc~text_height</title>
+<g id="a_call~~graph~~CallGraph_node41"><a xlink:href="../proc/text_height.html" xlink:title="text_height">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="88.39,-647.57 18.37,-647.57 18.37,-623.3 88.39,-623.3 88.39,-647.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-631.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">text_height</text>
+</a>
+</g>
+</g>
+<!-- proc~text_width -->
+<g id="call~~graph~~CallGraph_node42" class="node">
+<title>proc~text_width</title>
+<g id="a_call~~graph~~CallGraph_node42"><a xlink:href="../proc/text_width.html" xlink:title="text_width">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="85.77,-689.57 21,-689.57 21,-665.3 85.77,-665.3 85.77,-689.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-673.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">text_width</text>
+</a>
+</g>
+</g>
+<!-- proc~translate_drawing -->
+<g id="call~~graph~~CallGraph_node43" class="node">
+<title>proc~translate_drawing</title>
+<g id="a_call~~graph~~CallGraph_node43"><a xlink:href="../proc/translate_drawing.html" xlink:title="translate_drawing">
+<polygon fill="#d9534f" stroke="#d9534f" points="106.77,-731.57 0,-731.57 0,-707.3 106.77,-707.3 106.77,-731.57"/>
+<text xml:space="preserve" text-anchor="middle" x="53.38" y="-715.83" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">translate_drawing</text>
+</a>
+</g>
+</g>
+<!-- proc~virtual_edge&#45;&gt;proc~fast_edge -->
+<g id="call~~graph~~CallGraph_edge60" class="edge">
+<title>proc~virtual_edge&#45;&gt;proc~fast_edge</title>
+<path fill="none" stroke="#000000" d="M367.33,-655.16C385.06,-655.03 406.23,-654.87 424.47,-654.74"/>
+<polygon fill="#000000" stroke="#000000" points="424.49,-658.24 434.46,-654.67 424.44,-651.24 424.49,-658.24"/>
+</g>
+<!-- proc~virtual_edge&#45;&gt;proc~new_virtual_edge -->
+<g id="call~~graph~~CallGraph_edge61" class="edge">
+<title>proc~virtual_edge&#45;&gt;proc~new_virtual_edge</title>
+<path fill="none" stroke="#000000" d="M365.03,-667.95C370.11,-670.41 375.12,-673.24 379.56,-676.43 399.25,-690.59 395.82,-703.35 415.56,-717.43 417.09,-718.53 418.69,-719.58 420.34,-720.58"/>
+<polygon fill="#000000" stroke="#000000" points="418.35,-723.48 428.81,-725.15 421.67,-717.32 418.35,-723.48"/>
+</g>
+<!-- proc~virtual_node&#45;&gt;proc~new_node -->
+<g id="call~~graph~~CallGraph_edge62" class="edge">
+<title>proc~virtual_node&#45;&gt;proc~new_node</title>
+<path fill="none" stroke="#000000" d="M364.96,-848.81C370.05,-846.37 375.08,-843.57 379.56,-840.43 398.88,-826.9 396.19,-814.89 415.56,-801.43 418.39,-799.47 421.43,-797.64 424.57,-795.95"/>
+<polygon fill="#000000" stroke="#000000" points="425.94,-799.18 433.43,-791.68 422.9,-792.87 425.94,-799.18"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fdot
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
