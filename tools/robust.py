@@ -70,7 +70,7 @@ def graph(rng, kind):
     else:
         edges = [(rng.randint(1, n), rng.randint(1, n)) for _ in range(rng.randint(0, 3 * n))]
     rng.shuffle(edges)
-    direction = rng.choice(["LR", "RL"])
+    direction = rng.choice(["LR", "RL", "TB", "BT"])
     lines = [f"G\t{direction}\t{rng.choice([0, 1, 1])}"]
     lines += [node_line(rng) for _ in range(n)]
     lines += [edge_line(rng, a, b, labels) for a, b in edges]

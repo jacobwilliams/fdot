@@ -2,7 +2,7 @@ program fdot_layout
 !! Lay out graphs given on standard input, for the checks in `tools/`. Reading and writing files is
 !! left out of the library, so it is here. Each line has fields separated by tabs:
 !!
-!!     G  <LR or RL>  <1 to concentrate, or 0>
+!!     G  <LR, RL, TB or BT>  <1 to concentrate, or 0>
 !!     N  <name>  <fill>  <link>  <outline>
 !!     E  <from>  <to>  <label>  <colour>
 !!     L
@@ -10,7 +10,7 @@ program fdot_layout
 !! `L` lays out the graph so far. With the argument `svg`, the drawing is written, followed by a line
 !! with `%%`. Otherwise the layout is written in lines of numbers, with `end` after each graph.
 use iso_fortran_env, only: output_unit, error_unit, iostat_end
-use fdot, only: graph_t, point_t, wp, RANK_LR, RANK_RL, FDOT_OK
+use fdot, only: graph_t, point_t, wp, RANK_LR, RANK_RL, RANK_TB, RANK_BT, FDOT_OK
 implicit none
 
 character(len=:), allocatable :: line, fields(:), svg
@@ -27,7 +27,7 @@ do
     call split(line, fields)
     select case (trim(fields(1)))
     case ('G')
-        call g%initialize(direction=merge(RANK_RL, RANK_LR, trim(fields(2)) == 'RL'), concentrate=trim(fields(3)) == '1')
+        call g%initialize(direction=direction(trim(fields(2))), concentrate=trim(fields(3)) == '1')
     case ('N')
         call g%add_node(trim(fields(2)), id, fill=trim(fields(3)), link=trim(fields(4)), outline=trim(fields(5)))
     case ('E')
@@ -48,6 +48,18 @@ do
 end do
 
 contains
+
+!> The direction of a graph from its name in DOT.
+integer function direction(name)
+    character(len=*), intent(in) :: name    !! `LR`, `RL`, `TB` or `BT`
+
+    select case (name)
+    case ('RL'); direction = RANK_RL
+    case ('TB'); direction = RANK_TB
+    case ('BT'); direction = RANK_BT
+    case default; direction = RANK_LR
+    end select
+end function direction
 
 !> Write the layout as numbers.
 subroutine report(g)

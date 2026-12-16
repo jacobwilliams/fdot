@@ -1,7 +1,7 @@
 module test_layout
 !! Tests of the stages of layout, through the public interface.
 use testdrive, only: new_unittest, unittest_type, error_type, check
-use fdot, only: graph_t, point_t, wp, RANK_LR, RANK_RL, FDOT_OK, FDOT_INVALID
+use fdot, only: graph_t, point_t, wp, RANK_LR, RANK_RL, RANK_TB, RANK_BT, FDOT_OK, FDOT_INVALID
 implicit none
 private
 public :: collect_layout
@@ -14,6 +14,7 @@ subroutine collect_layout(testsuite)
 
     testsuite = [new_unittest("empty", test_empty), new_unittest("one node", test_one), &
                  new_unittest("chain", test_chain), new_unittest("direction", test_direction), &
+                 new_unittest("top to bottom", test_top_to_bottom), new_unittest("bottom to top", test_bottom_to_top), &
                  new_unittest("cycle", test_cycle), new_unittest("labels double ranks", test_labels), &
                  new_unittest("self-loop", test_self_loop), new_unittest("components", test_components), &
                  new_unittest("invalid edge", test_invalid), new_unittest("opposite edges", test_opposite), &
@@ -113,6 +114,72 @@ subroutine test_direction(error)
     call g%node_position(2, x2, y, w, h)
     call check(error, x2 < x1)
 end subroutine test_direction
+
+!> Lay out a node with a long name over a labelled edge to another, in a direction, and check that the
+!> boxes are upright and as big as from left to right, that the curve goes from the tail to the head, and
+!> that the label is beside it. `down` says whether the head is below the tail.
+subroutine check_vertical(direction, down, error)
+    integer, intent(in) :: direction                    !! the direction
+    logical, intent(in) :: down                         !! whether ranks go down the page
+    type(error_type), allocatable, intent(out) :: error !! the result
+    type(graph_t) :: g, across
+    type(point_t), allocatable :: points(:)
+    integer :: stat, a, b
+    logical :: has_label
+    real(wp) :: x1, y1, w1, h1, x2, y2, w2, h2, w, h, lx, ly
+
+    call g%initialize(direction=direction)
+    call g%add_node('a node with a long name', a)
+    call g%add_node('node', b)
+    call g%add_edge(a, b, label='has')
+    call g%layout(stat)
+    call check(error, stat, FDOT_OK)
+    if (allocated(error)) return
+    call check(error, rank_of(g, b), 2)
+    if (allocated(error)) return
+    call g%node_position(a, x1, y1, w1, h1)
+    call g%node_position(b, x2, y2, w2, h2)
+    call check(error, merge(y2 < y1, y2 > y1, down), 'the head is past the tail')
+    if (allocated(error)) return
+
+    ! the same boxes as from left to right
+    call across%initialize(direction=RANK_LR)
+    call across%add_node('a node with a long name', a)
+    call across%add_node('node', b)
+    call across%layout(stat)
+    call across%node_position(a, lx, ly, w, h)
+    call check(error, abs(w1 - w) < 1.0e-9_wp .and. abs(h1 - h) < 1.0e-9_wp .and. w1 > h1, 'the box is upright')
+    if (allocated(error)) return
+
+    ! the curve leaves the tail on the side towards the head, and the drawing holds everything
+    call check(error, g%edge_curves(1), 1)
+    if (allocated(error)) return
+    call g%edge_curve(1, 1, points)
+    call check(error, abs(points(1)%y - (y1 + merge(-h1, h1, down)/2)) < 2, 'the curve starts at the tail')
+    if (allocated(error)) return
+    call check(error, merge(points(size(points))%y > y2 + h2/2, points(size(points))%y < y2 - h2/2, down), &
+               'the curve stops short of the head, for the arrow')
+    if (allocated(error)) return
+    call g%edge_label_position(1, lx, ly, has_label)
+    call check(error, has_label .and. ly < max(y1, y2) .and. ly > min(y1, y2), 'the label is between the ranks')
+    if (allocated(error)) return
+    call g%size_of_drawing(w, h)
+    call check(error, w >= w1 .and. h >= h1 + h2, 'the drawing holds the nodes')
+end subroutine check_vertical
+
+!> From top to bottom, ranks go down the page.
+subroutine test_top_to_bottom(error)
+    type(error_type), allocatable, intent(out) :: error !! the result
+
+    call check_vertical(RANK_TB, .true., error)
+end subroutine test_top_to_bottom
+
+!> From bottom to top, ranks go up the page.
+subroutine test_bottom_to_top(error)
+    type(error_type), allocatable, intent(out) :: error !! the result
+
+    call check_vertical(RANK_BT, .false., error)
+end subroutine test_bottom_to_top
 
 !> A cycle is broken, and every edge still has a curve from tail to head.
 subroutine test_cycle(error)

@@ -12,6 +12,9 @@ check fails.
 With `--table`, `dot` runs without its Pango plugin, so that it measures text with the same table as
 fdot. Nothing then separates the two but the port, so this also reports how many graphs have the same
 coordinates. `dot` leaves some ties to `qsort`, so to rule those out as well, see `tools/stable_qsort.c`.
+
+With `--rankdir`, every graph is laid out in that direction instead of its own, from a copy of the
+corpus in `corpus/.rankdir-<direction>`, where the results of `dot` are kept apart from the others.
 """
 
 import argparse
@@ -59,6 +62,21 @@ def parse(path):
         elif line.startswith("rankdir="):
             direction = line[8:10]
     return direction, nodes, edges
+
+
+def turned(paths, rankdir):
+    """Copies of the graphs of a part of the corpus, with the direction changed."""
+    out = []
+    for path in paths:
+        target = CORPUS / f".rankdir-{rankdir}" / path.relative_to(CORPUS)
+        text = re.sub(r"^rankdir=\w\w", f"rankdir={rankdir}", path.read_text(errors="replace"), count=1, flags=re.M)
+        if not target.exists() or target.read_text(errors="replace") != text:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            for old in target.parent.glob(target.name + ".*"):
+                old.unlink()
+            target.write_text(text)
+        out.append(target)
+    return out
 
 
 def clean(text):
@@ -132,7 +150,7 @@ def read_dot(path, full_suffix):
                 attrs = dict(ATTR.findall(match[3]))
                 if "pos" in attrs:
                     full["curves"].append((match[1], match[2], parse_pos(unquote(attrs["pos"]))))
-            box = re.search(r'bb="[\d.-]+,[\d.-]+,([\d.]+),([\d.]+)"', part)
+            box = re.search(r'bb="[\d.e+-]+,[\d.e+-]+,([\d.e+]+),([\d.e+]+)"', part)
             if box and name == "full":
                 full["bb"] = (float(box[1]), float(box[2]))
     full["rank"] = rank
@@ -368,8 +386,9 @@ def main():
     parser.add_argument("--list", type=int, default=0, help="show the N worst graphs for each measure")
     parser.add_argument("--table", action="store_true", help="run dot with the same table of text widths")
     parser.add_argument("--different", type=int, default=0, help="show N graphs with other coordinates")
+    parser.add_argument("--rankdir", choices=["LR", "RL", "TB", "BT"], help="lay out every graph in this direction")
     options = parser.parse_args()
-    names = options.names or sorted(p.name for p in CORPUS.iterdir() if p.is_dir())
+    names = options.names or sorted(p.name for p in CORPUS.iterdir() if p.is_dir() and not p.name.startswith("."))
     if not shutil.which("dot"):
         sys.exit("dot is not on the path")
     binary = binary_path()
@@ -379,6 +398,8 @@ def main():
     with ProcessPoolExecutor() as pool:
         for name in names:
             paths = sorted((CORPUS / name).rglob("*.gv"))
+            if options.rankdir:
+                paths = turned(paths, options.rankdir)
             todo = [paths[k:k + BATCH] for k in range(0, len(paths), BATCH)]
             list(pool.map(run_dot, [(batch, full, env) for batch in todo]))
             lines, seconds = layout_all(paths, binary)

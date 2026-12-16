@@ -2,7 +2,7 @@ module test_output
 !! Tests of what the library writes.
 use iso_fortran_env, only: int64
 use testdrive, only: new_unittest, unittest_type, error_type, check
-use fdot, only: graph_t, wp, RANK_RL, node_style_t, edge_style_t
+use fdot, only: graph_t, wp, RANK_RL, RANK_TB, RANK_BT, node_style_t, edge_style_t
 use fdot_svg, only: buffer_t, add_tenths, add_int, add_xml, take
 implicit none
 private
@@ -144,7 +144,7 @@ end subroutine contains_text
 !> The graph can be written for `dot`.
 subroutine test_dot(error)
     type(error_type), allocatable, intent(out) :: error !! the result
-    type(graph_t) :: g
+    type(graph_t) :: g, other
     character(len=:), allocatable :: text
     integer :: a, b
 
@@ -155,6 +155,15 @@ subroutine test_dot(error)
     call g%write_dot(text)
     call contains_text(text, 'rankdir=RL', error)
     if (allocated(error)) return
+    call other%initialize(direction=RANK_TB)
+    call other%write_dot(text)
+    call contains_text(text, 'rankdir=TB', error)
+    if (allocated(error)) return
+    call other%initialize(direction=RANK_BT)
+    call other%write_dot(text)
+    call contains_text(text, 'rankdir=BT', error)
+    if (allocated(error)) return
+    call g%write_dot(text)
     call contains_text(text, 'concentrate=true', error)
     if (allocated(error)) return
     call contains_text(text, 'n1 [label="say \"hi\""', error)

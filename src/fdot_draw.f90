@@ -65,9 +65,11 @@ pure subroutine arrow_polygon(p, towards, arrow_size, corners)
 end subroutine arrow_polygon
 
 !> Turn the drawing for its direction, and move it so that the corner of its extent is at the origin.
-pure subroutine translate_drawing(c, right_to_left)
-    type(core_t), intent(inout) :: c        !! the state
-    logical, intent(in) :: right_to_left    !! true if ranks go from right to left
+!> The layout has ranks one above another, and `ccwrotatepf` turns it, though by 180 degrees it only
+!> mirrors it top to bottom, and by 270 it mirrors it about the diagonal.
+pure subroutine translate_drawing(c, rankdir)
+    type(core_t), intent(inout) :: c    !! the state
+    integer, intent(in) :: rankdir      !! 0 to 3: top to bottom, left to right, bottom to top, right to left
     type(point_t) :: a, b, offset
     integer :: n, e, j, k
 
@@ -102,11 +104,12 @@ contains
         type(point_t), intent(in) :: p  !! the point
         type(point_t) :: r
 
-        if (right_to_left) then
-            r = point_t(p%y, p%x)
-        else
-            r = point_t(-p%y, p%x)
-        end if
+        select case (rankdir)
+        case (1); r = point_t(-p%y, p%x)
+        case (2); r = point_t(p%x, -p%y)
+        case (3); r = point_t(p%y, p%x)
+        case default; r = p
+        end select
     end function map
 
     !> Turn and move a point.

@@ -19,9 +19,10 @@ files and no external process.
 - Safe to call from several threads at once, on different graphs.
 - The same input gives the same output.
 
-It draws directed graphs of named rounded boxes, from left to right or right to left, with cycles,
-self-loops, edge labels and concentrated edges. It is not a general replacement for Graphviz: clusters,
-ports, `rank=same`, record and HTML labels and other shapes and arrows are left out.
+It draws directed graphs of named rounded boxes, with ranks from left to right, right to left, top to
+bottom or bottom to top, and with cycles, self-loops, edge labels and concentrated edges. It is not a
+general replacement for Graphviz: clusters, ports, `rank=same`, record and HTML labels and other shapes
+and arrows are left out.
 
 ## Use
 
@@ -45,6 +46,7 @@ call g%layout(stat)
 call g%write_svg(svg)
 ```
 
+- The direction is `RANK_LR` (the default), `RANK_RL`, `RANK_TB` or `RANK_BT`, as `rankdir` in `dot`.
 - Nodes are integers returned by `add_node`.
 - `layout` and `write_svg` are separate, so that a caller can read the result with `node_position`,
   `edge_curve` and `edge_label_position`, and draw it another way.
@@ -71,7 +73,7 @@ All tools come from the pixi environment, and fpm builds the code.
 | `pixi run -e docs docs` | Build the API reference (FORD) into `build/doc` |
 | `pixi run register-dot` | Register the plugins of `dot`, once, before the next two |
 | `pixi run corpus FDOC NAME=FILE ...` | Export the graphs of fdoc as a corpus |
-| `pixi run compare` | Compare with `dot` on the corpus |
+| `pixi run compare` | Compare with `dot` on the corpus; `--rankdir TB` lays out every graph in one direction |
 
 `fdot-layout`, in `app/`, lays out graphs described on standard input, for these tools.
 

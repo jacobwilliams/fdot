@@ -21,6 +21,8 @@ public :: graph_t, node_style_t, edge_style_t, point_t, wp
 
 integer, parameter, public :: RANK_LR = 1   !! ranks go from left to right
 integer, parameter, public :: RANK_RL = 2   !! ranks go from right to left
+integer, parameter, public :: RANK_TB = 3   !! ranks go from top to bottom
+integer, parameter, public :: RANK_BT = 4   !! ranks go from bottom to top
 
 integer, parameter, public :: FDOT_OK = 0               !! success
 integer, parameter, public :: FDOT_INVALID = 1          !! a node of an edge does not exist
@@ -30,6 +32,7 @@ integer, parameter, public :: FDOT_NO_ROUTE = 4         !! no route was found fo
 
 real(wp), parameter :: PAD = 4.0_wp                     !! points around a drawing
 real(wp), parameter :: BASELINE_SHARE = 0.36_wp               !! where the middle of text is above its baseline, in font sizes
+character(len=2), parameter :: RANKDIR_NAMES(0:3) = ['TB', 'LR', 'BT', 'RL']   !! each value of `rankdir`, in DOT
 
 type :: node_style_t
     !! How nodes look, by default as fdoc draws them.
@@ -71,7 +74,7 @@ end type edge_data_t
 type :: graph_t
     !! A graph, and its layout.
     private
-    integer :: direction = RANK_LR                  !! `RANK_LR` or `RANK_RL`
+    integer :: direction = RANK_LR                  !! `RANK_LR`, `RANK_RL`, `RANK_TB` or `RANK_BT`
     logical :: concentrate = .false.                !! whether to merge edges that run together
     logical :: done = .false.                       !! whether there is a layout of the graph as it is
     type(node_style_t) :: node_style                !! how nodes look
@@ -100,10 +103,11 @@ end type graph_t
 
 contains
 
-!> Start a new graph. By default ranks go from left to right, and edges are not concentrated.
+!> Start a new graph. By default ranks go from left to right, and edges are not concentrated. A
+!> `direction` that is none of the four is taken as `RANK_LR`.
 pure subroutine initialize(this, direction, concentrate, node_style, edge_style)
     class(graph_t), intent(inout) :: this                   !! the graph
-    integer, intent(in), optional :: direction              !! `RANK_LR` or `RANK_RL`
+    integer, intent(in), optional :: direction              !! `RANK_LR`, `RANK_RL`, `RANK_TB` or `RANK_BT`
     logical, intent(in), optional :: concentrate            !! whether to merge edges that run together
     type(node_style_t), intent(in), optional :: node_style  !! how nodes look
     type(edge_style_t), intent(in), optional :: edge_style  !! how edges look
@@ -236,7 +240,7 @@ subroutine layout(this, stat)
     end do
     associate (c => this%c)
         c%concentrate = this%concentrate
-        c%flip = .true.
+        c%flip = mod(rankdir(this), 2) == 1
         c%arrow_size = this%edge_style%arrow_size
         call set_up_nodes(this)
         call set_up_edges(this)
@@ -286,10 +290,23 @@ subroutine layout(this, stat)
             stat = FDOT_NO_ROUTE
             return
         end if
-        call translate_drawing(c, this%direction == RANK_RL)
+        call translate_drawing(c, rankdir(this))
     end associate
     this%done = .true.
 end subroutine layout
+
+!> The direction as Graphviz numbers it: 0 for top to bottom, 1 for left to right, 2 for bottom to top
+!> and 3 for right to left.
+pure integer function rankdir(this)
+    class(graph_t), intent(in) :: this  !! the graph
+
+    select case (this%direction)
+    case (RANK_TB); rankdir = 0
+    case (RANK_BT); rankdir = 2
+    case (RANK_RL); rankdir = 3
+    case default; rankdir = 1
+    end select
+end function rankdir
 
 !> Make the nodes of the working graph, with their sizes.
 pure subroutine set_up_nodes(this)
@@ -304,10 +321,17 @@ pure subroutine set_up_nodes(this)
             text_w = text_width(this%nodes(k)%name, s%font_size)
             if (len(this%nodes(k)%owner) > 0) text_w = text_w + owner_width(this, k)
             call node_size(text_w, text_height(s%font_size), s%margin_x, s%margin_y, s%height, w, h)
-            ! ranks go across the page, so the layout works with the box on its side
-            n%lw = h/2
-            n%rw = h/2
-            n%ht = w
+            ! the layout puts ranks one above another, so when they go across the page, it works
+            ! with the box on its side
+            if (this%c%flip) then
+                n%lw = h/2
+                n%rw = h/2
+                n%ht = w
+            else
+                n%lw = w/2
+                n%rw = w/2
+                n%ht = h
+            end if
             pen = merge(s%pen_width, 1.0_wp, len(this%nodes(k)%outline) > 0)
             this%c%out_w(v) = (w + pen)/2
             this%c%out_h(v) = (h + pen)/2
@@ -507,7 +531,7 @@ pure subroutine write_dot(this, text)
     type(buffer_t) :: b
     integer :: k
 
-    call add(b, 'digraph g {'//NL//'rankdir='//merge('RL', 'LR', this%direction == RANK_RL)// &
+    call add(b, 'digraph g {'//NL//'rankdir='//RANKDIR_NAMES(rankdir(this))// &
              '; bgcolor="transparent"; concentrate='//merge('true ', 'false', this%concentrate)//';'//NL)
     call add(b, 'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=')
     call add_tenths(b, this%node_style%font_size)
@@ -603,9 +627,14 @@ pure subroutine node_position(this, id, x, y, width, height, rank, order)
 
     x = this%c%nd(id)%x
     y = this%c%nd(id)%y
-    ! the layout had the box on its side
-    width = this%c%nd(id)%ht
-    height = this%c%nd(id)%lw + this%c%nd(id)%rw
+    if (this%c%flip) then
+        ! the layout had the box on its side
+        width = this%c%nd(id)%ht
+        height = this%c%nd(id)%lw + this%c%nd(id)%rw
+    else
+        width = this%c%nd(id)%lw + this%c%nd(id)%rw
+        height = this%c%nd(id)%ht
+    end if
     if (present(rank)) rank = this%c%nd(id)%rank
     if (present(order)) order = this%c%nd(id)%order
 end subroutine node_position
