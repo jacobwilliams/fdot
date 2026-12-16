@@ -274,7 +274,7 @@ subroutine exchange_tree_edges(s, e, f)
 end subroutine exchange_tree_edges
 
 !> Invalidate what the depth-first search keeps, walking up the tree from `to_node` to `lca`. This
-!> improves the pruning in [[dfs_range]].
+!> improves the pruning in `dfs_range`.
 subroutine invalidate_path(s, lca, to_node)
     type(ns_t), intent(inout) :: s      !! the graph
     integer, intent(in) :: lca          !! the lowest common ancestor

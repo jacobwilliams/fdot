@@ -23,3 +23,24 @@ fpm = ">=0.13.0,<0.14"
 python = "3.13.*"
 graphviz = ">=14.1.2,<15"
 numpy = "*"
+
+[feature.coverage.dependencies]
+gcovr = "*"
+
+[feature.coverage.tasks]
+# Line coverage of the library (src/ only, not tests) as Cobertura XML for Codecov.
+coverage-test = { cmd = "fpm test check --profile debug --flag '--coverage'", description = "Run the unit tests (debug) with gcov instrumentation" }
+coverage-report = { cmd = "gcovr --root . --filter src/ --gcov-executable gcov --xml build/coverage.xml --print-summary", description = "Line coverage of src/ into build/coverage.xml" }
+coverage = { depends-on = ["coverage-test", "coverage-report"], description = "Instrumented tests, then build/coverage.xml" }
+
+[feature.docs.dependencies]
+ford = "*"
+
+[feature.docs.tasks]
+# `dot -c` registers graphviz's plugins, which a conda post-link script would
+# normally do (pixi doesn't run those); FORD needs them for its graphs.
+docs = { cmd = "dot -c && ford ford.md", description = "Build the API reference into build/doc (FORD)" }
+
+[environments]
+coverage = ["coverage"]
+docs = ["docs"]

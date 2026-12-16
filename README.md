@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="media/logo.svg" alt="fdot logo" width="200">
+</p>
+
 # fdot
+
+[![Language](https://img.shields.io/badge/-Fortran-734f96?logo=fortran&logoColor=white)](https://github.com/topics/fortran)
+[![Docs](https://img.shields.io/badge/docs-API%20reference-blue.svg)](https://jacobwilliams.github.io/fdot/)
+[![CI](https://github.com/jacobwilliams/fdot/actions/workflows/ci.yml/badge.svg)](https://github.com/jacobwilliams/fdot/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/jacobwilliams/fdot/branch/master/graph/badge.svg)](https://codecov.io/gh/jacobwilliams/fdot)
 
 The graph layout of [Graphviz](https://graphviz.org) `dot`, in modern Fortran.
 
@@ -58,6 +67,8 @@ All tools come from the pixi environment, and fpm builds the code.
 | `pixi run check-docs` | Check that every routine, argument, type and component is documented |
 | `pixi run check-standard` | Check that the code is standard Fortran |
 | `pixi run check-threads` | Check for what is not safe in threads, and for I/O and C |
+| `pixi run -e coverage coverage` | Line coverage of `src/` from the unit tests, into `build/coverage.xml` |
+| `pixi run -e docs docs` | Build the API reference (FORD) into `build/doc` |
 | `pixi run register-dot` | Register the plugins of `dot`, once, before the next two |
 | `pixi run corpus FDOC NAME=FILE ...` | Export the graphs of fdoc as a corpus |
 | `pixi run compare` | Compare with `dot` on the corpus |

@@ -24,12 +24,30 @@ jobs:
       uses: prefix-dev/setup-pixi@v0.10.2
       with:
         pixi-version: v0.80.0
+        environments: ${{ matrix.os == 'ubuntu-latest' && 'default coverage' || 'default' }}
         locked: true   # fail if pixi.lock is out of date with pixi.toml
         cache: true
         cache-write: ${{ github.ref == 'refs/heads/master' }}
 
     - name: Run tests
+      if: matrix.os != 'ubuntu-latest'
       run: pixi run test
+
+    # the same debug build, instrumented; only src/ is reported
+    - name: Run tests (coverage)
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        pixi run -e coverage coverage-test
+        pixi run -e coverage coverage-report
+
+    - name: Upload coverage to Codecov
+      if: matrix.os == 'ubuntu-latest'
+      uses: codecov/codecov-action@v7.1.1
+      with:
+        files: build/coverage.xml
+        disable_search: true
+        token: ${{ secrets.CODECOV_TOKEN }}
+        fail_ci_if_error: false
 
     - name: Run in parallel
       run: pixi run test-threads
@@ -64,3 +82,32 @@ jobs:
       run: |
         grep -h checksum checksum-*/robust.txt | tr -d '\r' | tee all.txt
         test "$(sort -u all.txt | wc -l)" -eq 1
+
+  # the API reference, published to GitHub Pages from master
+  Docs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push to gh-pages
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7.0.1
+
+    - name: Setup pixi environment
+      uses: prefix-dev/setup-pixi@v0.10.2
+      with:
+        pixi-version: v0.80.0
+        environments: docs
+        locked: true
+        cache: true
+        cache-write: ${{ github.ref == 'refs/heads/master' }}
+
+    - name: Build
+      run: pixi run -e docs docs
+
+    - name: Deploy to GitHub Pages
+      if: github.ref == 'refs/heads/master'
+      uses: JamesIves/github-pages-deploy-action@v4.7.3
+      with:
+        branch: gh-pages
+        folder: build/doc
+        single-commit: true
